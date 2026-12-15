@@ -1422,7 +1422,7 @@ document.addEventListener("DOMContentLoaded", () => {
       async () => {
 
         const address =
-          "Raj Vilas Palace, Amer Road, near Jal Mahal, Jaipur 302002";
+          "Chaugule Residence, Sathe Bambar, Navin Vasahat, Near MSEB Office, Pali, Ratnagiri, Maharashtra – 415803, India";
 
         try {
 
