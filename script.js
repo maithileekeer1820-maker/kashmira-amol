@@ -1490,8 +1490,8 @@ document.addEventListener("DOMContentLoaded", () => {
         "UID:kashmira-amol-wedding-20270421@gadre",
         "DTSTAMP:20261215T000000Z",
         "DTSTART:20270421T070000Z",
-        "SUMMARY:Wedding Ceremony - Kashmira & Amol",
-        "LOCATION:Mangal Karyalay, Khanu Math, Lanja Road, Ratnagiri",
+        "SUMMARY:Wedding Of Kashmira & Amol",
+        "LOCATION: Maratha Bhavan, Opposite to Tarangan, Malnaka, Ratnagiri",
         "DESCRIPTION:Join us to celebrate the wedding of Kashmira and Amol.",
         "END:VEVENT",
         "END:VCALENDAR"
