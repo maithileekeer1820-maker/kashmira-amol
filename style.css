@@ -1056,8 +1056,8 @@ button {
 
 .shubhvivah{
   width: 55%;
-    place-self: center;
-    justify-self: center;
+   display: block;
+    margin-inline: auto;
 }
 @media (max-width: 768px) {
     .bride-details h2 small {
