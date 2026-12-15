@@ -4,7 +4,6 @@
 ======================================== */
 
 (() => {
-
   const leftDoor = new Image();
   const rightDoor = new Image();
 
@@ -21,7 +20,6 @@
     .catch(() => {
       document.body.classList.add("doors-loaded");
     });
-
 })();
 
 
@@ -36,14 +34,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const invitationScreen = document.getElementById("invitation-screen");
   const petalContainer = document.getElementById("petal-container");
   const weddingDetails = document.getElementById("wedding-details");
+  const sectionNextButton = document.getElementById("section-next");
 
   const sections = [
     document.querySelector(".intro-section"),
     weddingDetails,
     document.getElementById("save-date"),
     document.getElementById("festivities"),
-    document.getElementById("location"),
-    document.getElementById("regards")
+    document.getElementById("regards"),
+    document.getElementById("location")
   ].filter(Boolean);
 
 
@@ -81,10 +80,33 @@ document.addEventListener("DOMContentLoaded", () => {
   let touchLocked = false;
   let targetSection = null;
 
+
+  /* ========================================
+     NEXT SECTION / BACK TO TOP BUTTON
+  ======================================== */
+
+  function updateSectionNavigation() {
+    if (!sectionNextButton) return;
+
+    const isLastSection = currentSection === sections.length - 1;
+
+    sectionNextButton.classList.toggle("is-last", isLastSection);
+
+    sectionNextButton.setAttribute(
+      "aria-label",
+      isLastSection ? "Back to Top" : "Go to next section"
+    );
+  }
+
+
   const SCROLL_THRESHOLD = 25;
   const TOUCH_THRESHOLD = 45;
   const SCROLL_UNLOCK_DELAY = 300;
-  const mobileViewport = window.matchMedia("(max-width: 767px), (hover: none) and (pointer: coarse)");
+
+  const mobileViewport = window.matchMedia(
+    "(max-width: 767px), (hover: none) and (pointer: coarse)"
+  );
+
   let mobileController = null;
 
 
@@ -93,12 +115,10 @@ document.addEventListener("DOMContentLoaded", () => {
   ======================================== */
 
   function getSectionTop(section) {
-
     return Math.max(
       0,
       section.getBoundingClientRect().top + window.scrollY
     );
-
   }
 
 
@@ -108,7 +128,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function getCurrentSection() {
 
-    if (mobileViewport.matches && mobileController) return currentSection;
+    if (mobileViewport.matches && mobileController) {
+      return currentSection;
+    }
 
     const scrollPosition = window.scrollY;
 
@@ -122,16 +144,13 @@ document.addEventListener("DOMContentLoaded", () => {
       );
 
       if (distance < closestDistance) {
-
         closestDistance = distance;
         closestIndex = index;
-
       }
 
     });
 
     return closestIndex;
-
   }
 
 
@@ -148,14 +167,13 @@ document.addEventListener("DOMContentLoaded", () => {
     isScrolling = false;
 
     currentSection = getCurrentSection();
+    updateSectionNavigation();
 
     targetSection = null;
 
     setTimeout(() => {
-
       wheelLocked = false;
       touchLocked = false;
-
     }, SCROLL_UNLOCK_DELAY);
 
   }
@@ -170,7 +188,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (index < 0 || index >= sections.length) return false;
 
     if (mobileViewport.matches) {
-      return mobileController ? mobileController.navigateTo(index) : false;
+      return mobileController
+        ? mobileController.navigateTo(index)
+        : false;
     }
 
     if (isScrolling) return false;
@@ -183,20 +203,38 @@ document.addEventListener("DOMContentLoaded", () => {
     clearTimeout(scrollEndTimer);
 
     window.scrollTo({
-
       top: getSectionTop(sections[index]),
       behavior: "smooth"
-
     });
 
-    // Fallback for browsers without reliable scrollend.
     scrollEndTimer = setTimeout(() => {
-
       finishSectionScroll();
-
     }, 1800);
 
     return true;
+  }
+
+
+  /* ========================================
+     NEXT SECTION / BACK TO TOP CLICK
+  ======================================== */
+
+  if (sectionNextButton) {
+
+    sectionNextButton.addEventListener("click", () => {
+
+      if (!scrollingUnlocked || isScrolling) return;
+
+      currentSection = getCurrentSection();
+
+      if (currentSection === sections.length - 1) {
+        window.location.reload();
+        return;
+      }
+
+      goToSection(currentSection + 1);
+
+    });
 
   }
 
@@ -213,9 +251,7 @@ document.addEventListener("DOMContentLoaded", () => {
     clearTimeout(scrollEndTimer);
 
     scrollEndTimer = setTimeout(() => {
-
       finishSectionScroll();
-
     }, 180);
 
   }, { passive: true });
@@ -242,7 +278,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("wheel", (event) => {
 
-    // Touch devices use the controlled touch gesture below; keep desktop wheel behavior unchanged.
     if (window.matchMedia("(max-width: 767px)").matches) return;
 
     if (!scrollingUnlocked) return;
@@ -266,9 +301,7 @@ document.addEventListener("DOMContentLoaded", () => {
     clearTimeout(wheelIdleTimer);
 
     wheelIdleTimer = setTimeout(() => {
-
       wheelLocked = false;
-
     }, 850);
 
   }, { passive: false });
@@ -280,6 +313,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ======================================== */
 
   function setupMobileSectionController() {
+
     if (!mobileViewport.matches) return;
 
     const html = document.documentElement;
@@ -289,10 +323,21 @@ document.addEventListener("DOMContentLoaded", () => {
     body.classList.add("mobile-section-navigation");
 
     sections.forEach((section, index) => {
+
       section.classList.add("mobile-controlled-section");
-      section.style.setProperty("--mobile-section-y", `${(index - currentSection) * 100}dvh`);
+
+      section.style.setProperty(
+        "--mobile-section-y",
+        `${(index - currentSection) * 100}dvh`
+      );
+
       section.style.zIndex = index === currentSection ? "2" : "1";
-      section.classList.toggle("mobile-section-active", index === currentSection);
+
+      section.classList.toggle(
+        "mobile-section-active",
+        index === currentSection
+      );
+
     });
 
     if (mobileController) return;
@@ -303,190 +348,360 @@ document.addEventListener("DOMContentLoaded", () => {
     let touchIdentifier = null;
     let activeTransitionCleanup = null;
 
+
     const finishTransition = (destination) => {
+
       if (!transitioning || destination !== currentSection) return;
 
       transitioning = false;
       isScrolling = false;
+
       sections.forEach((section, index) => {
-        section.classList.toggle("mobile-section-active", index === currentSection);
+
+        section.classList.toggle(
+          "mobile-section-active",
+          index === currentSection
+        );
+
         section.classList.remove("mobile-section-entering");
+
         section.style.zIndex = index === currentSection ? "2" : "1";
+
       });
 
+      updateSectionNavigation();
+
       touchLocked = false;
+
     };
 
+
     const navigateTo = (destination) => {
+
       if (!scrollingUnlocked || transitioning) return false;
+
       if (destination < 0 || destination >= sections.length) return false;
+
       if (Math.abs(destination - currentSection) !== 1) return false;
 
       const previous = currentSection;
+
       const incoming = sections[destination];
       const outgoing = sections[previous];
 
       transitioning = true;
       isScrolling = true;
       touchLocked = true;
+
       targetSection = destination;
       currentSection = destination;
 
       incoming.style.zIndex = "3";
       outgoing.style.zIndex = "2";
+
       incoming.classList.add("mobile-section-entering");
       incoming.classList.remove("mobile-section-active");
 
+
       const onTransitionEnd = (event) => {
-        if (event.target !== incoming || event.propertyName !== "transform") return;
+
+        if (
+          event.target !== incoming ||
+          event.propertyName !== "transform"
+        ) return;
+
         activeTransitionCleanup?.();
+
         targetSection = null;
+
         finishTransition(destination);
+
       };
+
 
       const onTransitionCancel = (event) => {
-        if (event.target !== incoming || event.propertyName !== "transform") return;
+
+        if (
+          event.target !== incoming ||
+          event.propertyName !== "transform"
+        ) return;
+
         sections.forEach((section, index) => {
-          section.style.setProperty("--mobile-section-y", `${(index - destination) * 100}dvh`);
+
+          section.style.setProperty(
+            "--mobile-section-y",
+            `${(index - destination) * 100}dvh`
+          );
+
         });
+
         activeTransitionCleanup?.();
+
         targetSection = null;
+
         finishTransition(destination);
+
       };
+
 
       activeTransitionCleanup = () => {
-        incoming.removeEventListener("transitionend", onTransitionEnd);
-        incoming.removeEventListener("transitioncancel", onTransitionCancel);
+
+        incoming.removeEventListener(
+          "transitionend",
+          onTransitionEnd
+        );
+
+        incoming.removeEventListener(
+          "transitioncancel",
+          onTransitionCancel
+        );
+
         activeTransitionCleanup = null;
+
       };
 
-      incoming.addEventListener("transitionend", onTransitionEnd);
-      incoming.addEventListener("transitioncancel", onTransitionCancel);
+
+      incoming.addEventListener(
+        "transitionend",
+        onTransitionEnd
+      );
+
+      incoming.addEventListener(
+        "transitioncancel",
+        onTransitionCancel
+      );
+
+
       requestAnimationFrame(() => {
+
         sections.forEach((section, index) => {
-          section.style.setProperty("--mobile-section-y", `${(index - destination) * 100}dvh`);
+
+          section.style.setProperty(
+            "--mobile-section-y",
+            `${(index - destination) * 100}dvh`
+          );
+
         });
+
       });
 
       return true;
+
     };
 
+
     const reset = () => {
+
       activeTransitionCleanup?.();
+
       transitioning = false;
       touchStart = null;
       gestureAxis = null;
       touchIdentifier = null;
+
       isScrolling = false;
       targetSection = null;
+
     };
+
 
     mobileController = { navigateTo, reset };
 
-    const isCarouselGesture = (target) => target?.closest?.("#festivities-carousel");
+
+    const isCarouselGesture = (target) =>
+      target?.closest?.("#festivities-carousel");
+
 
     window.addEventListener("touchstart", (event) => {
+
       if (!scrollingUnlocked || transitioning || !event.touches.length) return;
+
       if (isCarouselGesture(event.target)) return;
+
       if (event.touches.length !== 1) {
+
         touchStart = null;
         gestureAxis = null;
         touchIdentifier = null;
+
         return;
+
       }
 
       touchStart = {
         clientX: event.touches[0].clientX,
         clientY: event.touches[0].clientY
       };
+
       touchIdentifier = event.touches[0].identifier;
+
       gestureAxis = null;
+
     }, { passive: true, capture: true });
 
+
     window.addEventListener("touchmove", (event) => {
-      if (!touchStart || event.touches.length !== 1 || event.touches[0].identifier !== touchIdentifier) {
+
+      if (
+        !touchStart ||
+        event.touches.length !== 1 ||
+        event.touches[0].identifier !== touchIdentifier
+      ) {
+
         touchStart = null;
         gestureAxis = null;
         touchIdentifier = null;
+
         return;
+
       }
 
       const touch = event.touches[0];
+
       const deltaX = touch.clientX - touchStart.clientX;
       const deltaY = touch.clientY - touchStart.clientY;
 
-      if (!gestureAxis && Math.max(Math.abs(deltaX), Math.abs(deltaY)) >= 10) {
-        gestureAxis = Math.abs(deltaY) > Math.abs(deltaX) * 1.15 ? "vertical" : "horizontal";
+      if (
+        !gestureAxis &&
+        Math.max(Math.abs(deltaX), Math.abs(deltaY)) >= 10
+      ) {
+
+        gestureAxis =
+          Math.abs(deltaY) > Math.abs(deltaX) * 1.15
+            ? "vertical"
+            : "horizontal";
+
       }
 
-      if (gestureAxis === "vertical") event.preventDefault();
+      if (gestureAxis === "vertical") {
+        event.preventDefault();
+      }
+
     }, { passive: false, capture: true });
 
+
     window.addEventListener("touchend", (event) => {
+
       if (!touchStart) return;
 
       const start = touchStart;
       const identifier = touchIdentifier;
+
       touchStart = null;
       touchIdentifier = null;
-      if (!scrollingUnlocked || transitioning || gestureAxis !== "vertical" || event.touches.length !== 0) return;
+
+      if (
+        !scrollingUnlocked ||
+        transitioning ||
+        gestureAxis !== "vertical" ||
+        event.touches.length !== 0
+      ) return;
 
       const touch = event.changedTouches[0];
+
       if (!touch || touch.identifier !== identifier) return;
+
       const deltaY = touch.clientY - start.clientY;
+
       if (Math.abs(deltaY) < 10) return;
 
       navigateTo(currentSection + (deltaY < 0 ? 1 : -1));
+
     }, { passive: true, capture: true });
 
+
     window.addEventListener("touchcancel", () => {
+
       touchStart = null;
       gestureAxis = null;
       touchIdentifier = null;
+
     }, { passive: true, capture: true });
 
-    // Mobile navigation is touch-only. Ignore wheel input here so native
-    // wheel momentum cannot act as a second section-navigation mechanism.
+
     window.addEventListener("wheel", (event) => {
-      if (mobileViewport.matches && scrollingUnlocked && !event.ctrlKey && !event.metaKey) {
+
+      if (
+        mobileViewport.matches &&
+        scrollingUnlocked &&
+        !event.ctrlKey &&
+        !event.metaKey
+      ) {
+
         event.preventDefault();
+
       }
+
     }, { passive: false, capture: true });
+
   }
 
-  // Preserve the prior touch navigation for wide touch-enabled desktop screens.
+
+  /* ========================================
+     DESKTOP TOUCH NAVIGATION
+  ======================================== */
+
   let desktopTouchStartY = 0;
   let desktopTouchStartX = 0;
   let desktopTouchTarget = null;
   let desktopTouchValid = false;
 
+
   window.addEventListener("touchstart", (event) => {
+
     if (mobileViewport.matches || !event.touches.length) return;
+
     desktopTouchStartY = event.touches[0].clientY;
     desktopTouchStartX = event.touches[0].clientX;
+
     desktopTouchTarget = event.target;
+
     desktopTouchValid = true;
+
   }, { passive: true });
 
+
   window.addEventListener("touchend", (event) => {
-    if (mobileViewport.matches || !scrollingUnlocked || !desktopTouchValid) return;
+
+    if (
+      mobileViewport.matches ||
+      !scrollingUnlocked ||
+      !desktopTouchValid
+    ) return;
+
     desktopTouchValid = false;
+
     if (isScrolling || touchLocked || !event.changedTouches.length) return;
+
     if (desktopTouchTarget?.closest?.("#festivities-carousel")) return;
 
     const touch = event.changedTouches[0];
+
     const deltaY = desktopTouchStartY - touch.clientY;
     const deltaX = desktopTouchStartX - touch.clientX;
-    if (Math.abs(deltaX) > Math.abs(deltaY) || Math.abs(deltaY) < TOUCH_THRESHOLD) return;
+
+    if (
+      Math.abs(deltaX) > Math.abs(deltaY) ||
+      Math.abs(deltaY) < TOUCH_THRESHOLD
+    ) return;
 
     touchLocked = true;
+
     currentSection = getCurrentSection();
+
     goToSection(currentSection + (deltaY > 0 ? 1 : -1));
-    setTimeout(() => { touchLocked = false; }, 1100);
+
+    setTimeout(() => {
+      touchLocked = false;
+    }, 1100);
+
   }, { passive: true });
 
+
   window.addEventListener("touchcancel", () => {
+
     desktopTouchValid = false;
+
   }, { passive: true });
 
 
@@ -545,9 +760,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ======================================== */
 
   if ("scrollRestoration" in history) {
-
     history.scrollRestoration = "manual";
-
   }
 
 
@@ -557,19 +770,30 @@ document.addEventListener("DOMContentLoaded", () => {
     clearTimeout(wheelIdleTimer);
 
     window.scrollTo(0, 0);
+
     mobileController?.reset();
 
-    document.documentElement.classList.remove("mobile-section-navigation");
-    document.body.classList.remove("mobile-section-navigation");
+    document.documentElement.classList.remove(
+      "mobile-section-navigation"
+    );
+
+    document.body.classList.remove(
+      "mobile-section-navigation"
+    );
+
     sections.forEach((section) => {
+
       section.classList.remove(
         "mobile-controlled-section",
         "mobile-section-active",
         "mobile-section-entering"
       );
+
       section.style.removeProperty("--mobile-section-y");
       section.style.removeProperty("z-index");
+
     });
+
 
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
@@ -582,13 +806,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     wheelLocked = false;
     touchLocked = false;
-    validTouch = false;
+    desktopTouchValid = false;
+
+    // Keep the next GIF hidden until the intro is active.
+    if (sectionNextButton) {
+      sectionNextButton.classList.remove("is-visible");
+    }
+
+    updateSectionNavigation();
+
 
     coverScreen.classList.remove(
       "opening",
       "exit-animation",
       "is-hidden"
     );
+
 
     invitationScreen.classList.remove(
       "ganesha-preopen",
@@ -597,7 +830,9 @@ document.addEventListener("DOMContentLoaded", () => {
       "heading-visible"
     );
 
+
     openButton.disabled = false;
+
 
     if (petalContainer) {
 
@@ -652,9 +887,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   fadeElements.forEach((element) => {
-
     fadeObserver.observe(element);
-
   });
 
 
@@ -702,12 +935,32 @@ document.addEventListener("DOMContentLoaded", () => {
   function unlockScrolling() {
 
     currentSection = 0;
+
     setupMobileSectionController();
+
+    // Ensure the intro is marked active on desktop and mobile.
+    if (sections[0]) {
+      sections[0].classList.add(
+        "mobile-controlled-section",
+        "mobile-section-active"
+      );
+    }
 
     document.documentElement.style.overflow = "";
     document.body.style.overflow = "";
 
     scrollingUnlocked = true;
+
+    // Reveal the next GIF only after the intro is active.
+    if (
+      sectionNextButton &&
+      sections[0] &&
+      sections[0].classList.contains("mobile-section-active")
+    ) {
+      sectionNextButton.classList.add("is-visible");
+    }
+
+    updateSectionNavigation();
 
   }
 
@@ -838,6 +1091,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", () => {
 
     if (mobileViewport.matches) return;
+
     if (!scrollingUnlocked || isScrolling) return;
 
     clearTimeout(resizeTimer);
@@ -850,6 +1104,8 @@ document.addEventListener("DOMContentLoaded", () => {
         0,
         getSectionTop(sections[currentSection])
       );
+
+      updateSectionNavigation();
 
     }, 150);
 
@@ -898,15 +1154,11 @@ document.addEventListener("DOMContentLoaded", () => {
         let difference = index - activeFestivity;
 
         if (difference > totalFestivities / 2) {
-
           difference -= totalFestivities;
-
         }
 
         if (difference < -totalFestivities / 2) {
-
           difference += totalFestivities;
-
         }
 
         if (difference === 0) {
@@ -1215,5 +1467,60 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
   }
+
+
+  /* ========================================
+     ADD WEDDING DATE TO PHONE CALENDAR
+  ======================================== */
+
+  const weddingDateElements = document.querySelectorAll(".wedding-date");
+
+  weddingDateElements.forEach((element) => {
+
+    element.style.cursor = "pointer";
+
+    element.addEventListener("click", () => {
+
+      const calendarContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Kashmira and Amol//Wedding Invitation//EN",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        "UID:kashmira-amol-wedding-20270421@gadre",
+        "DTSTAMP:20261215T000000Z",
+        "DTSTART:20270421T070000Z",
+        "SUMMARY:Wedding Ceremony - Kashmira & Amol",
+        "LOCATION:Mangal Karyalay, Khanu Math, Lanja Road, Ratnagiri",
+        "DESCRIPTION:Join us to celebrate the wedding of Kashmira and Amol.",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const calendarBlob = new Blob(
+        [calendarContent],
+        { type: "text/calendar;charset=utf-8" }
+      );
+
+      const calendarURL = URL.createObjectURL(calendarBlob);
+
+      const downloadLink = document.createElement("a");
+
+      downloadLink.href = calendarURL;
+      downloadLink.download = "Kashmira-Amol-Wedding.ics";
+
+      document.body.appendChild(downloadLink);
+
+      downloadLink.click();
+
+      document.body.removeChild(downloadLink);
+
+      setTimeout(() => {
+        URL.revokeObjectURL(calendarURL);
+      }, 3000);
+
+    });
+
+  });
 
 });

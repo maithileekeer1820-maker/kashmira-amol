@@ -59,12 +59,108 @@ body:not(.doors-loaded) .regards-section {
 }
 
 /* ========================================
-   SOPHILLIA
+   FIXED SECTION NAVIGATION
+======================================== */
+
+.section-next {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+  border: none;
+
+  cursor: pointer;
+
+  transition: opacity 0.3s ease;
+}
+
+.section-next img {
+  width: 70px;
+  height: auto;
+  display: block;
+  animation: arrowFloat 2s ease-in-out infinite;
+}
+
+@keyframes arrowFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.section-next span {
+  display: none;
+  font-family: "AnekDevanagari", serif;
+  font-size: 15px;
+  color: #922c51;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.section-next.is-last img {
+  display: none;
+}
+
+.section-next.is-last span {
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .section-next {
+    bottom: 0px;
+  }
+
+  .section-next img {
+    width: 70px;
+  }
+}
+
+/* Hide next button initially */
+#section-next {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+/* Show after intro section is active */
+#section-next.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Slowly floating arrow */
+#section-next img {
+    animation: arrowFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes arrowFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+/* ========================================
+   YatraOne
 ======================================== */
 
 @font-face {
-  font-family: "Sophillia";
-  src: url("./fonts/sophillia/Sophillia.otf") format("opentype");
+  font-family: "YatraOne";
+  src: url("./fonts/yatra-one/YatraOne-Regular.ttf") format("opentype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -109,36 +205,36 @@ body:not(.doors-loaded) .regards-section {
 
 
 /* ========================================
-   CORMORANT GARAMOND
+   AnekDevanagari
 ======================================== */
 
 @font-face {
-  font-family: "Cormorant Garamond";
-  src: url("./fonts/cormorant_garamond/CormorantGaramond-Regular.ttf") format("truetype");
+  font-family: "AnekDevanagari";
+  src: url("./fonts/anek-devanagari/AnekDevanagari-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Cormorant Garamond";
-  src: url("./fonts/cormorant_garamond/CormorantGaramond-Medium.ttf") format("truetype");
+  font-family: "AnekDevanagari";
+  src: url("./fonts/anek-devanagari/AnekDevanagari-Medium.ttf") format("truetype");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Cormorant Garamond";
-  src: url("./fonts/cormorant_garamond/CormorantGaramond-SemiBold.ttf") format("truetype");
+  font-family: "AnekDevanagari";
+  src: url("./fonts/anek-devanagari/AnekDevanagari-SemiBold.ttf") format("truetype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Cormorant Garamond";
-  src: url("./fonts/cormorant_garamond/CormorantGaramond-Bold.ttf") format("truetype");
+  font-family: "AnekDevanagari";
+  src: url("./fonts/anek-devanagari/AnekDevanagari-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -208,7 +304,7 @@ body {
   position: relative;
   background: #f8f5ef;
   color: #241b19;
-  font-family: "Cormorant Garamond", serif;
+  font-family: "AnekDevanagari", serif;
   background-image: url(assets/texture-paper.jpg);
   background-size: cover;
     background-position: center;
@@ -680,7 +776,7 @@ button {
 ======================================== */
 
 .heading-small {
-  font-family: "Cormorant Garamond", serif;
+  font-family: "AnekDevanagari", serif;
   font-size: clamp(23px, 5vw, 32px);
   font-weight: 500;
   letter-spacing: 1px;
@@ -690,8 +786,8 @@ button {
 
 .heading-family {
   display: block;
-  margin-top: 16px;
-  font-family: "Cormorant Garamond", serif;
+      line-height: 30px;
+  font-family: "AnekDevanagari", serif;
   font-size: clamp(17px, 4vw, 25px);
   font-weight: 500;
 
@@ -711,7 +807,7 @@ button {
   display: block;
   margin-top: 20px;
 
-  font-family: "Sophillia", serif;
+  font-family: "YatraOne", serif;
   font-size: clamp(25px, 6vw, 43px);
 
   letter-spacing: 2px;
@@ -919,11 +1015,10 @@ button {
 ======================================== */
 
 .details-intro {
-  font-family: "Cormorant Garamond", serif;
+  font-family: "AnekDevanagari", serif;
   font-size: clamp(16px, 3.5vw, 29px);
   font-weight: 500;
   letter-spacing: 1px;
-  margin-top: -40px;
 }
 
 
@@ -931,14 +1026,14 @@ button {
    BRIDE AND GROOM
 ======================================== */
 .bride-details{
-  margin-top: 30px;
+  margin-top: 17px;
 }
 .groom-details h2{
   margin-top: -5px;
 }
 .bride-details h2,
 .groom-details h2 {
-  font-family: "Sophillia", serif;
+  font-family: "YatraOne", serif;
   font-size: clamp(30px, 8vw, 55px);
   font-weight: 400;
 
@@ -948,28 +1043,43 @@ button {
 
 .bride-details p,
 .groom-details p {
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(17px, 3.5vw, 22px);
+  font-family: "AnekDevanagari", serif;
+  font-size: clamp(15px, 3.5vw, 22px);
   line-height: 1.5;
   color: #3b2927;
 }
 
 .bride-details strong,
 .groom-details strong {
-  font-weight: 600;
+  font-weight: 500;
 }
 
+.shubhvivah{
+  width: 55%;
+    place-self: center;
+    justify-self: center;
+}
+@media (max-width: 768px) {
+    .bride-details h2 small {
+        font-size: 12px;
+      
+    }
+
+    .groom-details h2 small {
+        font-size: 12px;
+   
+    }
+}
 
 /* ========================================
    COUPLE DIVIDER
 ======================================== */
 
 .couple-divider {
-  font-family: "Sophillia", serif;
-  font-size: 25px;
-  color: #b58a48;
-
-  margin: 5px 0;
+  font-family: "YatraOne", serif;
+    font-size: 14px;
+    color: #b58a48;
+    margin: 5px 0;
 }
 
 
@@ -983,7 +1093,7 @@ button {
 }
 
 .invitation-message p {
-  font-family: "Cormorant Garamond", serif;
+  font-family: "AnekDevanagari", serif;
   font-size: clamp(16px, 3.8vw, 25px);
   line-height: 1.5;
   font-weight: 500;
@@ -1049,20 +1159,21 @@ button {
 
   .wedding-details-content {
     width: 100%;
-            margin-top: -33px;
+            margin-top: -43px;
   }
 
   .bride-details h2,
   .groom-details h2 {
     font-size: 30px;
+            margin-left: -37px;
   }
 
-  .couple-divider {
+  /* .couple-divider {
     margin: 5px 0;
-  }
+  } */
 
   .invitation-message {
-    margin-top: 23px;
+    margin-top: 8px;
   }
 
 }
@@ -1181,7 +1292,7 @@ button {
     padding: clamp(14px, 3dvh, 25px) clamp(14px, 5vw, 24px);
   }
 
-  .location-content { margin-top: 0; }
+  .location-content { margin-top: -80px; }
   .location-map { width: min(75%, 330px); margin-top: clamp(10px, 2dvh, 20px); }
   .location-details { margin-top: clamp(10px, 2dvh, 22px); }
   .location-buttons { margin-top: clamp(12px, 2.5dvh, 23px); }
@@ -1240,7 +1351,7 @@ button {
 
   width: 100%;
   max-width: 650px;
-    padding-top: 50%;
+    padding-top: 30%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1249,7 +1360,7 @@ button {
 /* Main Heading */
 
 .save-date-heading {
-  font-family: "Sophillia", serif;
+  font-family: "YatraOne", serif;
   font-size: clamp(20px, 8vw, 40px);
 
   letter-spacing: 4px;
@@ -1259,10 +1370,9 @@ button {
 /* Subtitle */
 
 .save-date-subheading {
-  margin-top: 16px;
-
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(18px, 5vw, 34px);
+  
+  font-family: "AnekDevanagari", serif;
+  font-size: clamp(17px, 4vw, 34px);
   font-weight: 500;
 
   color: #3b2927;
@@ -1273,7 +1383,7 @@ button {
 .save-date-divider {
   margin: 18px 0;
 
-  font-family: "Cormorant Garamond", serif;
+  font-family: "AnekDevanagari", serif;
   font-size: 30px;
 
   color: #b58a48;
@@ -1282,18 +1392,27 @@ button {
 /* Wedding Date */
 
 .wedding-date {
-  font-family: "Sophillia", serif;
+  font-family: "YatraOne", serif;
   font-size: clamp(25px, 7vw, 42px);
-margin-top: 10px;
-
+    margin: 5px 0;
   letter-spacing: 2px;
   color: #922c51;
+  display: flex;
+    flex-direction: column;
+}
+
+.tap-date{
+   font-family: "Cinzel", serif;
+    font-size: 10px;
+    /* margin-top: 5px; */
+    font-weight: 600;
+    color: #b58a48;
 }
 
 .wedding-time {
-  margin-top: 12px;
 
-  font-family: "Cormorant Garamond", serif;
+
+  font-family: "AnekDevanagari", serif;
   font-size: clamp(23px, 4vw, 25px);
   font-weight: 500;
 
@@ -1325,32 +1444,68 @@ margin-top: 10px;
 }
 
 .venue-heading {
-  font-family: "Cinzel", serif;
-  font-size: 17px;
-  font-weight: 600;
-
-  letter-spacing: 4px;
-  color: #762b32;
+ font-family: "Cinzel", serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #b58a48;
 }
 
 .venue-name {
   margin-top: 13px;
 
-  font-family: "Cormorant Garamond", serif;
+  font-family: "AnekDevanagari", serif;
   font-size: clamp(23px, 5vw, 32px);
   font-weight: 600;
-
-  color: #922c51;
+gap: 7px;
+    margin-left: -10px;
+    color: #922c51;
+    justify-content: center;
+display: flex;
 }
 
 .venue-address {
-  margin-top: 8px;
 
-  font-family: "Cormorant Garamond", serif;
+  font-family: "AnekDevanagari", serif;
   font-size: clamp(17px, 3.8vw, 22px);
   line-height: 1.5;
 
   color: #3b2927;
+}
+
+.map-pin{
+  width: 18px;
+    height: 16px;
+    margin-top: 7px;
+}
+
+.map-link {
+ font-family: "Cinzel", serif;
+    display: flex;
+    width: max-content;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 13px;
+    border: 1px solid #922c51;
+    border-radius: 50px;
+    color: #922c51;
+    font-size: 14px;
+    line-height: 1;
+    justify-self: center;
+    font-weight: 600;
+    place-self: center;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 10px;
+    align-content: center;
+    justify-content: center;
+    flex-direction: row;
+}
+
+.map-link img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
 }
 
 /* ========================================
@@ -1360,7 +1515,7 @@ margin-top: 10px;
 .save-date-closing {
   margin-top: 38px;
 
-  font-family: "Cormorant Garamond", serif;
+  font-family: "AnekDevanagari", serif;
   font-size: clamp(18px, 4vw, 25px);
   font-weight: 500;
   font-style: italic;
@@ -1388,16 +1543,14 @@ margin-top: 10px;
     letter-spacing: 3px;
   }
 
-  .save-date-subheading {
-    margin-top: 12px;
-  }
+
 
   .save-date-divider {
     margin: 14px 0;
   }
 
   .venue-details {
-    margin-top: 30px;
+    margin-top: 20px;
   }
 
   .save-date-closing {
@@ -1463,7 +1616,7 @@ margin-top: 10px;
 ======================================== */
 
 .festivities-heading {
-  font-family: "Sophillia", serif;
+  font-family: "YatraOne", serif;
 margin-top: 50px;
   font-size: clamp(30px, 7vw, 58px);
 
@@ -1481,7 +1634,7 @@ margin-top: 50px;
 .festivities-subtitle,
 .festivities-bottom-subtitle {
 
-  font-family: "Cormorant Garamond", serif;
+  font-family: "AnekDevanagari", serif;
 
   font-size: clamp(17px, 4vw, 24px);
   font-weight: 500;
@@ -1962,7 +2115,7 @@ display: flex;
   display: flex;
   flex-direction: column;
   align-items: center;
-margin-top: -35px;
+margin-top: -80px;
   text-align: center;
 }
 
@@ -1972,15 +2125,14 @@ margin-top: -35px;
 ======================================== */
 
 .location-label {
-
-  font-family: "Cinzel", serif;
-
-  font-size: 12px;
-  font-weight: 600;
-
-  letter-spacing: 5px;
-
-  color: #762b32;
+    font-family: "Poppins", serif;
+    display: flex;
+    font-size: 15px;
+    gap: 5px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    color: #b58a48;
+    align-items: center;
 }
 
 
@@ -1992,7 +2144,7 @@ margin-top: -35px;
 
   margin-top: 12px;
 
-  font-family: "Sophillia", serif;
+  font-family: "YatraOne", serif;
 
   font-size: clamp(38px, 9vw, 58px);
 
@@ -2090,7 +2242,7 @@ margin-top: -35px;
 
 .location-venue-name {
 
-  font-family: "Cormorant Garamond", serif;
+  font-family: "AnekDevanagari", serif;
 
   font-size: clamp(28px, 6vw, 37px);
   font-weight: 600;
@@ -2107,7 +2259,7 @@ margin-top: -35px;
 
   margin-top: 10px;
 
-  font-family: "Cormorant Garamond", serif;
+  font-family: "AnekDevanagari", serif;
 
   font-size: clamp(17px, 4vw, 22px);
 
@@ -2272,10 +2424,8 @@ font-weight: bold;
   /* LABEL */
 
   .location-label {
-
-    font-size: 11px;
-
-    letter-spacing: 4px;
+font-size: 15px;
+        letter-spacing: 1px;
   }
 
 
@@ -2541,7 +2691,7 @@ font-weight: bold;
 
   margin-top: 14px;
 
-  font-family: "Sophillia", serif;
+  font-family: "YatraOne", serif;
 
   font-size: clamp(28px, 5vw, 48px);
 
@@ -2564,7 +2714,7 @@ font-weight: bold;
 
   margin-top: 16px;
 
-  font-family: "Cormorant Garamond", serif;
+  font-family: "AnekDevanagari", serif;
 
   font-size: clamp(17px, 2.5vw, 23px);
 
@@ -2596,18 +2746,12 @@ font-weight: bold;
 
 
 .regards-contact-heading p {
-
-  font-family: "Cinzel", serif;
-
-  font-size: 11px;
-
-  font-weight: 600;
-
-  letter-spacing: 3px;
-
-  color: #762b32;
-
-  white-space: nowrap;
+    font-family: "Cinzel", serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #b58a48;
+    white-space: nowrap;
 }
 
 
@@ -2675,11 +2819,11 @@ display: flex;
 
 .contact-name {
 
-  font-family: "Cormorant Garamond", serif;
+  font-family: "AnekDevanagari", serif;
 
-  font-size: 14px;
+  font-size: 18px;
 
-  font-weight: 800;
+  font-weight: 600;
 
   color: #922c51;
 }
@@ -2693,7 +2837,7 @@ display: flex;
 
   margin-top: 5px;
 
-  font-family: "Cormorant Garamond", serif;
+  font-family: "AnekDevanagari", serif;
 
   font-size: 19px;
 
@@ -2734,7 +2878,7 @@ display: flex;
 
 .regards-thankyou {
 
-  font-family: "Cormorant Garamond", serif;
+  font-family: "AnekDevanagari", serif;
 
   font-size: clamp(17px, 2.5vw, 23px);
 
@@ -2747,14 +2891,22 @@ display: flex;
   color: #762b32;
 }
 
+.regards-thankyou::before {
+content: "";
+    display: block;
+    width: 130px;
+    height: 1.5px;
+    margin: 27px 0;
+    background: linear-gradient( to right, transparent, #b58a48, transparent );
+}
 
 /* FAMILY SIGN-OFF */
 
 .regards-family {
 
-  margin-top: 13px;
+ 
 
-  font-family: "Sophillia", serif;
+  font-family: "YatraOne", serif;
 
   font-size: clamp(25px, 6vw, 55px);
 
@@ -2762,7 +2914,7 @@ display: flex;
 
   line-height: 1.4;
 
-  color: #922c51;
+  color: #b88f51;
 }
 
 
@@ -2798,7 +2950,7 @@ display: flex;
 
   .contact-name {
 
-    font-size: 14px;
+    font-size: 18px;
 
   }
 
@@ -2904,7 +3056,7 @@ display: flex;
 
   .regards-contact-heading p {
 
-    font-size: 8px;
+    font-size: 15px;
 
     letter-spacing: 1.5px;
 
@@ -2935,14 +3087,14 @@ display: flex;
 
   .contact-name {
 
-    font-size: 14px;
+    font-size: 18px;
 
   }
 
 
   .contact-number {
 
-    font-size: 15px;
+    font-size: 17px;
 
     margin-top: 3px;
 
@@ -2981,7 +3133,7 @@ display: flex;
 
   .regards-family {
 
-    margin-top: 9px;
+    margin-top: 4px;
 
     font-size: 25px;
 
@@ -3007,8 +3159,8 @@ display: flex;
 /* Final mobile fit corrections take precedence over legacy small-phone rules. */
 @media (max-width: 767px) {
   .intro-section { min-height: 0; }
-  .save-date-content { padding-top: 60%; }
-  .location-content { margin-top: 0; }
+  .save-date-content { padding-top: 30%; }
+  .location-content { margin-top: -80px; }
   #regards .regards-content {
     width: 100%;
   }
