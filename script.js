@@ -214,28 +214,82 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  /* ========================================
-     NEXT SECTION / BACK TO TOP CLICK
-  ======================================== */
 
-  if (sectionNextButton) {
+/* ========================================
+   FAST VISIBLE BACK TO TOP + RELOAD
+======================================== */
 
-    sectionNextButton.addEventListener("click", () => {
+let returningToTop = false;
 
-      if (!scrollingUnlocked || isScrolling) return;
+function returnToTopAndReload() {
 
-      currentSection = getCurrentSection();
+  if (returningToTop) return;
 
-      if (currentSection === sections.length - 1) {
-        window.location.reload();
-        return;
-      }
+  returningToTop = true;
 
-      goToSection(currentSection + 1);
+  sectionNextButton.disabled = true;
 
-    });
+  isScrolling = false;
+  touchLocked = true;
+  wheelLocked = true;
+
+  const startPosition = window.scrollY;
+  const duration = 350;
+  const startTime = performance.now();
+
+  function animateScroll(currentTime) {
+
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+
+    // Fast ease-out scrolling.
+    const easedProgress = 1 - Math.pow(1 - progress, 3);
+
+    window.scrollTo(
+      0,
+      startPosition * (1 - easedProgress)
+    );
+
+    if (progress < 1) {
+
+      requestAnimationFrame(animateScroll);
+
+    } else {
+
+      window.scrollTo(0, 0);
+
+      window.location.reload();
+
+    }
 
   }
+
+  requestAnimationFrame(animateScroll);
+
+}
+
+
+if (sectionNextButton) {
+
+  sectionNextButton.addEventListener("click", () => {
+
+    if (!scrollingUnlocked || isScrolling || returningToTop) return;
+
+    currentSection = getCurrentSection();
+
+    if (currentSection === sections.length - 1) {
+
+      returnToTopAndReload();
+
+      return;
+
+    }
+
+    goToSection(currentSection + 1);
+
+  });
+
+}
 
 
   /* ========================================
