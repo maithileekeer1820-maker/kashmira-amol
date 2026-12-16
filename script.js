@@ -1229,9 +1229,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-  
-/* ========================================
-   SWIPE DEMONSTRATION ON SECTION ENTRY
+  /* ========================================
+   FAST SWIPE DEMONSTRATION ON SECTION ENTRY
 ======================================== */
 
 let swipeDemoPlayed = false;
@@ -1239,8 +1238,7 @@ let swipeDemoTimers = [];
 
 function cancelSwipeDemo() {
   swipeDemoPlayed = true;
-
-  swipeDemoTimers.forEach((timer) => clearTimeout(timer));
+  swipeDemoTimers.forEach(clearTimeout);
   swipeDemoTimers = [];
 }
 
@@ -1250,18 +1248,14 @@ function playSwipeDemo() {
 
   swipeDemoPlayed = true;
 
-  // Move to the next card.
-  swipeDemoTimers.push(
-    setTimeout(() => {
-      nextFestivity();
-    }, 700)
-  );
+  // Immediately move to the next card.
+  nextFestivity();
 
-  // Return to the original card.
+  // Quickly return to the original card.
   swipeDemoTimers.push(
     setTimeout(() => {
       previousFestivity();
-    }, 2200)
+    }, 700)
   );
 }
 
@@ -1269,16 +1263,14 @@ const festivitiesSection = document.getElementById("festivities");
 
 if (festivitiesSection) {
 
-  // Check when the section becomes the active section.
   const checkFestivitiesEntry = () => {
 
     const isActive =
       festivitiesSection.classList.contains("mobile-section-active") ||
       (
         !mobileViewport.matches &&
-        Math.abs(
-          festivitiesSection.getBoundingClientRect().top
-        ) < window.innerHeight * 0.5
+        Math.abs(festivitiesSection.getBoundingClientRect().top) <
+          window.innerHeight * 0.5
       );
 
     if (isActive) {
@@ -1287,17 +1279,13 @@ if (festivitiesSection) {
 
   };
 
-  // Observe mobile section activation.
-  const sectionClassObserver = new MutationObserver(
-    checkFestivitiesEntry
-  );
+  const sectionObserver = new MutationObserver(checkFestivitiesEntry);
 
-  sectionClassObserver.observe(festivitiesSection, {
+  sectionObserver.observe(festivitiesSection, {
     attributes: true,
     attributeFilter: ["class"]
   });
 
-  // Observe desktop section visibility.
   const visibilityObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -1306,13 +1294,12 @@ if (festivitiesSection) {
         }
       });
     },
-    { threshold: 0.3 }
+    { threshold: 0.1 }
   );
 
   visibilityObserver.observe(festivitiesSection);
 
 }
-
 
 
     /* ========================================
