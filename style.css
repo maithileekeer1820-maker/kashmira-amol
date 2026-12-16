@@ -1045,7 +1045,7 @@ button {
 .bride-details p,
 .groom-details p {
   font-family: "AnekDevanagari", serif;
-  font-size: clamp(15px, 3.5vw, 22px);
+  font-size: 13px;
   line-height: 1.5;
   color: #3b2927;
 }
