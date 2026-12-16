@@ -2520,14 +2520,16 @@ font-size: 15px;
 
 .save-date-section,
 .festivities-section,
-.location-section {
+.location-section,
+.guest-message-section {
   position: relative;
   overflow: hidden;
 }
 
 .save-date-section > .last,
 .festivities-section > .last,
-.location-section > .last {
+.location-section > .last,
+.guest-message-section > .last {
   position: absolute;
   bottom: 0;
   left: 50%;
@@ -3305,7 +3307,7 @@ content: "";
 ======================================== */
 
 .guest-message-section {
-  background: #f8f5ef;
+ background: url("assets/texture-paper.jpg") center center / cover no-repeat;
   color: #241b19;
   display: flex;
   align-items: center;
