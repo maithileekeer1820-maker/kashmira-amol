@@ -1661,68 +1661,72 @@ if (festivitiesSection) {
 
   });
 
-  /* ========================================
-     WEDDING GUEST WISHES FORM
-  ======================================== */
+/* ========================================
+   WEDDING GUEST WISHES FORM
+======================================== */
 
-  const guestForm = document.getElementById("guestMessageForm");
+const guestForm = document.getElementById("guestMessageForm");
 
-  if (guestForm) {
+if (guestForm) {
 
-    const scriptURL = "https://script.google.com/macros/s/AKfycbxxOZ1lqo84jqmiqF-UGqqDw6wupxxedHeyCTV4kIOW6LBHejFKbwUgxvruu3H9NVGx/exec";
+  const scriptURL =
+    "https://script.google.com/macros/s/AKfycbxxOZ1lqo84jqmiqF-UGqqDw6wupxxedHeyCTV4kIOW6LBHejFKbwUgxvruu3H9NVGx/exec";
 
-    const sendButton = document.getElementById("sendMessageBtn");
-    const formStatus = document.getElementById("formStatus");
+  const sendButton = document.getElementById("sendMessageBtn");
+  const formStatus = document.getElementById("formStatus");
 
-    guestForm.addEventListener("submit", async function (event) {
+  guestForm.addEventListener("submit", async function (event) {
 
-      event.preventDefault();
+    event.preventDefault();
 
-      const name = document.getElementById("guestName").value.trim();
-      const message = document.getElementById("guestMessage").value.trim();
-      const website = document.getElementById("website").value;
+    const name = document.getElementById("guestName").value.trim();
+    const message = document.getElementById("guestMessage").value.trim();
+    const websiteField = document.getElementById("website");
 
-      if (!name || !message) return;
+    const website = websiteField ? websiteField.value : "";
 
-      const formData = new URLSearchParams();
+    if (!name || !message) {
+      formStatus.textContent = "Please enter your name and wishes.";
+      return;
+    }
 
-      formData.append("name", name);
-      formData.append("message", message);
-      formData.append("website", website);
+    const formData = new URLSearchParams();
 
-      sendButton.disabled = true;
-      sendButton.textContent = "SENDING...";
-      formStatus.textContent = "";
+    formData.append("name", name);
+    formData.append("message", message);
+    formData.append("website", website);
 
-      try {
+    sendButton.disabled = true;
+    sendButton.textContent = "SENDING...";
+    formStatus.textContent = "";
 
-        await fetch(scriptURL, {
-          method: "POST",
-          mode: "no-cors",
-          body: formData
-        });
+    try {
 
-        guestForm.reset();
+      await fetch(scriptURL, {
+        method: "POST",
+        mode: "no-cors",
+        body: formData
+      });
 
-        formStatus.textContent =
-          "Thank you! Your wishes mean a lot to us ❤️";
+      guestForm.reset();
 
-      } catch (error) {
+      formStatus.textContent =
+        "Thank you! Your wishes mean a lot to us ❤️";
 
-        formStatus.textContent =
-          "Unable to send your wishes. Please try again.";
+    } catch (error) {
 
-        console.error("Guest message error:", error);
+      console.error("Guest message error:", error);
 
-      } finally {
+      formStatus.textContent =
+        "Unable to send your wishes. Please try again.";
 
-        sendButton.disabled = false;
-        sendButton.textContent = "SEND WISHES";
+    } finally {
 
-      }
+      sendButton.disabled = false;
+      sendButton.textContent = "SEND WISHES";
 
-    });
+    }
 
-  }
+  });
 
-});
+}
