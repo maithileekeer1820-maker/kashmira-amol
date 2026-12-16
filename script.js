@@ -1669,7 +1669,7 @@ if (festivitiesSection) {
 
   if (guestForm) {
 
-    const scriptURL = "https://script.google.com/macros/s/AKfycbw8-b14E7-zHTWbfK0Q49WKxDMHdRCMgtrIHYG2KpCO0Lrn0jZMp7CFfu3n4Y34OqutaQ/exec";
+    const scriptURL = "https://script.google.com/macros/s/AKfycbxxOZ1lqo84jqmiqF-UGqqDw6wupxxedHeyCTV4kIOW6LBHejFKbwUgxvruu3H9NVGx/exec";
 
     const sendButton = document.getElementById("sendMessageBtn");
     const formStatus = document.getElementById("formStatus");
