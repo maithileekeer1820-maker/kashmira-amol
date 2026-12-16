@@ -83,7 +83,7 @@ body:not(.doors-loaded) .regards-section {
 }
 
 .section-next img {
-  width: 70px;
+  width: 30px;
   height: auto;
   display: block;
   animation: arrowFloat 2s ease-in-out infinite;
@@ -117,11 +117,11 @@ body:not(.doors-loaded) .regards-section {
 
 @media (max-width: 767px) {
   .section-next {
-    bottom: 0px;
+    bottom: 30px;
   }
 
   .section-next img {
-    width: 70px;
+    width: 30px;
   }
 }
 
@@ -472,7 +472,7 @@ button {
 
   background: rgba(248, 245, 239, 0.94);
 
-  color: #762b32;
+  color: #922c51;
 
   font-family: "Cinzel", serif;
   font-size: 11px;
@@ -635,7 +635,7 @@ button {
    BOTTOM LOTUS DECORATION
 ======================================== */
 
-.lotus-bottom {
+.last {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -654,7 +654,7 @@ button {
     transform 0.8s ease;
 }
 
-.invitation-screen.decorations-visible .lotus-bottom {
+.invitation-screen.decorations-visible .last {
   opacity: 1;
   transform: translateY(0);
 }
@@ -726,7 +726,7 @@ button {
   font-weight: 500;
   line-height: 1.5;
 
-  color: #762b32;
+  color: #922c51;
 }
 
 
@@ -781,7 +781,7 @@ button {
   font-weight: 500;
   letter-spacing: 1px;
   line-height: 1.2;
-  color: #762b32;
+  color: #922c51;
 }
 
 .heading-family {
@@ -1006,7 +1006,7 @@ button {
 
   text-align: center;
 
-  color: #762b32;
+  color: #922c51;
 }
 
 
@@ -1098,7 +1098,7 @@ button {
   line-height: 1.5;
   font-weight: 500;
 
-  color: #762b32;
+  color: #922c51;
 }
 
 
@@ -1295,7 +1295,7 @@ button {
   .location-content { margin-top: -80px; }
   .location-map { width: min(75%, 330px); margin-top: clamp(10px, 2dvh, 20px); }
   .location-details { margin-top: clamp(10px, 2dvh, 22px); }
-  .location-buttons { margin-top: clamp(12px, 2.5dvh, 23px); }
+  .location-buttons { margin-top: 0; }
   .regards-content { width: min(100%, 430px); }
 }
 
@@ -1339,7 +1339,7 @@ button {
   padding: 40px 22px;
 
   text-align: center;
-  color: #762b32;
+  color: #922c51;
 }
 
 /* ========================================
@@ -1361,12 +1361,18 @@ button {
 
 .save-date-heading {
   font-family: "YatraOne", serif;
-  font-size: clamp(20px, 8vw, 40px);
-
-  letter-spacing: 4px;
-  color: #762b32;
+    font-size: clamp(20px, 5vw, 40px);
+    letter-spacing: 4px;
+    color: #b58a48;
 }
-
+.save-date-heading::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 1px;
+    margin: 5px auto 0;
+    background: linear-gradient( to right, transparent, #b58a48, transparent );
+}
 /* Subtitle */
 
 .save-date-subheading {
@@ -1392,22 +1398,56 @@ button {
 /* Wedding Date */
 
 .wedding-date {
-  font-family: "YatraOne", serif;
-  font-size: clamp(25px, 7vw, 42px);
+ gap: 0;
+    font-family: "YatraOne", serif;
+    font-size: clamp(25px, 6vw, 42px);
     margin: 5px 0;
-  letter-spacing: 2px;
-  color: #922c51;
-  display: flex;
+    letter-spacing: 2px;
+    color: #922c51;
+    display: flex;
+    border: 1px solid #b58a48;
+    border-radius: 50px;
+    padding: 5px 50px;
     flex-direction: column;
 }
+.wedding-date {
+    gap: 12px;
+    font-family: "YatraOne", serif;
+    font-size: clamp(25px, 7vw, 42px);
+    margin: 5px 0;
+    letter-spacing: 2px;
+    color: #922c51;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed #b58a48;
+    border-radius: 50px;
+    padding: 5px 25px;
+}
 
-.tap-date{
-   font-family: "Cinzel", serif;
-    font-size: 10px;
-    /* margin-top: 5px; */
+.calendar-icon {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.date-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tap-date {
+    font-family: "Cinzel", serif;
+    font-size: 11px;
+    margin: 0px 0px 10px;
     font-weight: 600;
     color: #b58a48;
 }
+
+
 
 .wedding-time {
 
@@ -1521,7 +1561,7 @@ display: flex;
   font-style: italic;
 
   line-height: 1.5;
-  color: #762b32;
+  color: #922c51;
 }
 
 /* ========================================
@@ -1586,7 +1626,7 @@ display: flex;
   scroll-snap-align: start;
   scroll-snap-stop: always;
 
-  color: #762b32;
+  color: #922c51;
 }
 
 .swipe{
@@ -1599,7 +1639,7 @@ display: flex;
 
 .festivities-content {
   position: relative;
-
+margin-top: -80px;
   width: 100%;
   max-width: 1100px;
 
@@ -1641,7 +1681,7 @@ margin-top: 50px;
 display: flex;
   letter-spacing: 1px;
 
-  color: #762b32;
+  color: #922c51;
 }
 
 
@@ -2097,7 +2137,7 @@ display: flex;
 
   padding: 30px 20px;
 
-  color: #762b32;
+  color: #922c51;
 }
 
 
@@ -2115,7 +2155,7 @@ display: flex;
   display: flex;
   flex-direction: column;
   align-items: center;
-margin-top: -80px;
+margin-top: -130px;
   text-align: center;
 }
 
@@ -2244,7 +2284,7 @@ margin-top: -80px;
 
   font-family: "AnekDevanagari", serif;
 
-  font-size: clamp(28px, 6vw, 37px);
+  font-size: clamp(25px, 6vw, 37px);
   font-weight: 600;
 
   line-height: 1.2;
@@ -2364,7 +2404,7 @@ font-weight: bold;
 
   background: transparent;
 
-  color: #762b32;
+  color: #922c51;
 
   border: 1px solid rgba(118, 43, 50, 0.65);
 }
@@ -2378,7 +2418,7 @@ font-weight: bold;
 
   .directions-button:hover {
 
-    background: #762b32;
+    background: #922c51;
 
     transform: translateY(-2px);
   }
@@ -2474,10 +2514,37 @@ font-size: 15px;
 
   .location-venue-name {
 
-    font-size: 30px;
+    font-size: 25px;
   }
 
+.save-date-section,
+.festivities-section,
+.location-section {
+  position: relative;
+  overflow: hidden;
+}
 
+.save-date-section > .last,
+.festivities-section > .last,
+.location-section > .last {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 1;
+}
+
+.save-date-content,
+.festivities-content,
+.location-content {
+  position: relative;
+  z-index: 2;
+}
   /* ADDRESS */
 
   .location-address {
@@ -2494,7 +2561,7 @@ font-size: 15px;
 
     gap: 9px;
 
-    margin-top: 23px;
+    margin-top: 0px;
   }
 
 
@@ -2616,7 +2683,7 @@ font-weight: bold;
 
   padding: 35px 5%;
 
-  color: #762b32;
+  color: #922c51;
 }
 
 
@@ -2679,7 +2746,7 @@ font-weight: bold;
 
   letter-spacing: 4px;
 
-  color: #762b32;
+  color: #922c51;
 }
 
 
@@ -2888,7 +2955,7 @@ display: flex;
 
   line-height: 1.5;
 
-  color: #762b32;
+  color: #922c51;
 }
 
 .regards-thankyou::before {
@@ -3160,7 +3227,7 @@ content: "";
 @media (max-width: 767px) {
   .intro-section { min-height: 0; }
   .save-date-content { padding-top: 30%; }
-  .location-content { margin-top: -80px; }
+  .location-content { margin-top: -130px; }
   #regards .regards-content {
     width: 100%;
   }
@@ -3211,3 +3278,96 @@ content: "";
   }
 }
 
+/* ========================================
+   LAST SECTION – BACK TO TOP ARROW
+======================================== */
+
+.section-next.is-last img {
+  display: block !important;
+  transform: rotate(180deg) !important;
+  animation: arrowFloatUp 2.5s ease-in-out infinite;
+}
+
+@keyframes arrowFloatUp {
+  0%, 100% {
+    transform: rotate(180deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(180deg) translateY(-10px);
+  }
+}
+
+
+.guest-message-section {
+  text-align: center;
+  padding: 30px 20px;
+  color: #241b19;
+}
+
+.guest-message-section h2 {
+  color: #922c51;
+  font-family: inherit;
+  margin-bottom: 10px;
+}
+
+.guest-message-section p {
+  font-size: 14px;
+}
+
+#guestMessageForm {
+  max-width: 450px;
+  margin: 25px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#guestMessageForm input:not(.website-field),
+#guestMessageForm textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid #b58a48;
+  border-radius: 12px;
+  background: #fffdf9;
+  color: #241b19;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+#guestMessageForm input:focus,
+#guestMessageForm textarea:focus {
+  border-color: #922c51;
+}
+
+#guestMessageForm textarea {
+  resize: vertical;
+}
+
+#sendMessageBtn {
+  padding: 13px 25px;
+  border: none;
+  border-radius: 30px;
+  background: #922c51;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+#sendMessageBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#formStatus {
+  color: #922c51;
+  font-size: 14px;
+  min-height: 20px;
+}
+
+.website-field {
+  position: absolute;
+  left: -9999px;
+}
