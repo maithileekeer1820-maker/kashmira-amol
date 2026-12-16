@@ -320,6 +320,64 @@
   </section>
 
 
+<!-- ========================================
+     GUEST WISHES
+======================================== -->
+
+<section id="guest-wishes" class="guest-message-section">
+
+  <div class="guest-message-content">
+
+    <h2>Send Us Your Wishes</h2>
+
+    <p>
+      Your blessings and wishes will make our special day
+      even more memorable.
+    </p>
+
+    <form id="guestMessageForm">
+
+      <input
+        type="text"
+        id="guestName"
+        name="name"
+        placeholder="Your Name"
+        maxlength="100"
+        required
+      >
+
+      <textarea
+        id="guestMessage"
+        name="message"
+        placeholder="Write your wishes for us..."
+        rows="4"
+        maxlength="2000"
+        required
+      ></textarea>
+
+      <!-- Spam protection -->
+      <input
+        type="text"
+        id="website"
+        name="website"
+        class="website-field"
+        tabindex="-1"
+        autocomplete="off"
+      >
+
+      <button type="submit" id="sendMessageBtn">
+        SEND WISHES
+      </button>
+
+      <p id="formStatus" aria-live="polite"></p>
+
+    </form>
+
+  </div>
+
+</section>
+
+
   <!-- ========================================
        FAMILY REGARDS SECTION
   ========================================= -->
@@ -491,54 +549,8 @@
 
   </section>
 
- <!-- ========================================
-       GUEST MESSAGE SECTION
-  ========================================= --> 
+
   
-<section class="guest-message-section">
-  <h2>Send Us Your Wishes</h2>
-  <p>We would love to hear your blessings and wishes!</p>
-
-  <form id="guestMessageForm">
-
-    <input
-      type="text"
-      id="guestName"
-      name="name"
-      placeholder="Your Name"
-      maxlength="100"
-      required
-    >
-
-    <textarea
-      id="guestMessage"
-      name="message"
-      placeholder="Write your wishes for us..."
-      rows="4"
-      maxlength="2000"
-      required
-    ></textarea>
-
-    <!-- Spam protection -->
-    <input
-      type="text"
-      id="website"
-      name="website"
-      class="website-field"
-      tabindex="-1"
-      autocomplete="off"
-    >
-
-    <button type="submit" id="sendMessageBtn">
-      Send Wishes
-    </button>
-
-    <p id="formStatus" aria-live="polite"></p>
-
-  </form>
-</section>
-
-
   <!-- NEXT SECTION NAVIGATION -->
 
   <button id="section-next" class="section-next" aria-label="Go to next section">
@@ -558,49 +570,6 @@
   <!-- JAVASCRIPT -->
 
   <script src="script.js"></script>
-
-
-const scriptURL = "https://script.google.com/macros/s/AKfycbw8-b14E7-zHTWbfK0Q49WKxDMHdRCMgtrIHYG2KpCO0Lrn0jZMp7CFfu3n4Y34OqutaQ/exec";
-
-const guestForm = document.getElementById("guestMessageForm");
-
-guestForm.addEventListener("submit", async function (e) {
-  e.preventDefault();
-
-  const button = document.getElementById("sendMessageBtn");
-  const status = document.getElementById("formStatus");
-
-  const formData = new URLSearchParams();
-
-  formData.append("name", document.getElementById("guestName").value.trim());
-  formData.append("message", document.getElementById("guestMessage").value.trim());
-  formData.append("website", document.getElementById("website").value);
-
-  button.disabled = true;
-  button.textContent = "Sending...";
-  status.textContent = "";
-
-  try {
-    await fetch(scriptURL, {
-      method: "POST",
-      mode: "no-cors",
-      body: formData
-    });
-
-    guestForm.reset();
-
-    status.textContent =
-      "Thank you! Your wishes mean a lot to us ❤️";
-
-  } catch (error) {
-    status.textContent =
-      "Unable to send your wishes. Please try again.";
-  }
-
-  button.disabled = false;
-  button.textContent = "Send Wishes";
-});
-
 
 </body>
 

@@ -7,6 +7,7 @@ html {
 #wedding-details,
 #save-date,
 #festivities,
+#guest-wishes,
 #location,
 #regards {
   scroll-snap-align: start;
@@ -3299,28 +3300,41 @@ content: "";
 }
 
 
+/* ========================================
+   GUEST WISHES SECTION
+======================================== */
+
 .guest-message-section {
-  text-align: center;
-  padding: 30px 20px;
+  background: #f8f5ef;
   color: #241b19;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.guest-message-content {
+  width: 100%;
+  max-width: 430px;
 }
 
 .guest-message-section h2 {
   color: #922c51;
-  font-family: inherit;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .guest-message-section p {
   font-size: 14px;
+  line-height: 1.7;
 }
 
 #guestMessageForm {
-  max-width: 450px;
-  margin: 25px auto 0;
   display: flex;
   flex-direction: column;
   gap: 15px;
+  margin-top: 25px;
 }
 
 #guestMessageForm input:not(.website-field),
@@ -3348,23 +3362,22 @@ content: "";
 
 #sendMessageBtn {
   padding: 13px 25px;
-  border: none;
+  border: 1px solid #922c51;
   border-radius: 30px;
   background: #922c51;
-  color: white;
+  color: #fff;
   font: inherit;
   cursor: pointer;
+  letter-spacing: 1px;
 }
 
 #sendMessageBtn:disabled {
   opacity: 0.6;
-  cursor: not-allowed;
 }
 
 #formStatus {
-  color: #922c51;
-  font-size: 14px;
   min-height: 20px;
+  color: #922c51;
 }
 
 .website-field {
