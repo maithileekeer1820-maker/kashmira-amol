@@ -1,4 +1,3 @@
-
 /* ========================================
    LOAD DOORS FIRST
 ======================================== */
@@ -1111,8 +1110,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   });
 
-
-  /* ========================================
+    /* ========================================
      WEDDING FESTIVITIES CAROUSEL
   ======================================== */
 
@@ -1231,6 +1229,92 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
+  
+/* ========================================
+   SWIPE DEMONSTRATION ON SECTION ENTRY
+======================================== */
+
+let swipeDemoPlayed = false;
+let swipeDemoTimers = [];
+
+function cancelSwipeDemo() {
+  swipeDemoPlayed = true;
+
+  swipeDemoTimers.forEach((timer) => clearTimeout(timer));
+  swipeDemoTimers = [];
+}
+
+function playSwipeDemo() {
+
+  if (swipeDemoPlayed || totalFestivities < 2) return;
+
+  swipeDemoPlayed = true;
+
+  // Move to the next card.
+  swipeDemoTimers.push(
+    setTimeout(() => {
+      nextFestivity();
+    }, 700)
+  );
+
+  // Return to the original card.
+  swipeDemoTimers.push(
+    setTimeout(() => {
+      previousFestivity();
+    }, 2200)
+  );
+}
+
+const festivitiesSection = document.getElementById("festivities");
+
+if (festivitiesSection) {
+
+  // Check when the section becomes the active section.
+  const checkFestivitiesEntry = () => {
+
+    const isActive =
+      festivitiesSection.classList.contains("mobile-section-active") ||
+      (
+        !mobileViewport.matches &&
+        Math.abs(
+          festivitiesSection.getBoundingClientRect().top
+        ) < window.innerHeight * 0.5
+      );
+
+    if (isActive) {
+      playSwipeDemo();
+    }
+
+  };
+
+  // Observe mobile section activation.
+  const sectionClassObserver = new MutationObserver(
+    checkFestivitiesEntry
+  );
+
+  sectionClassObserver.observe(festivitiesSection, {
+    attributes: true,
+    attributeFilter: ["class"]
+  });
+
+  // Observe desktop section visibility.
+  const visibilityObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          checkFestivitiesEntry();
+        }
+      });
+    },
+    { threshold: 0.3 }
+  );
+
+  visibilityObserver.observe(festivitiesSection);
+
+}
+
+
+
     /* ========================================
        DOT NAVIGATION
     ======================================== */
@@ -1238,6 +1322,8 @@ document.addEventListener("DOMContentLoaded", () => {
     festivityDots.forEach((dot, index) => {
 
       dot.addEventListener("click", () => {
+
+        cancelSwipeDemo();
 
         activeFestivity = index;
 
@@ -1266,6 +1352,8 @@ document.addEventListener("DOMContentLoaded", () => {
       (event) => {
 
         if (!event.isPrimary || event.button !== 0) return;
+
+        cancelSwipeDemo();
 
         startX = event.clientX;
         endX = startX;
@@ -1378,6 +1466,15 @@ document.addEventListener("DOMContentLoaded", () => {
       "keydown",
       (event) => {
 
+        if (
+          event.key === "ArrowRight" ||
+          event.key === "ArrowLeft"
+        ) {
+
+          cancelSwipeDemo();
+
+        }
+
         if (event.key === "ArrowRight") {
 
           event.preventDefault();
@@ -1406,8 +1503,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }
 
-
-  /* ========================================
+    /* ========================================
      COPY VENUE ADDRESS
   ======================================== */
 
