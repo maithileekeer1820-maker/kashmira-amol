@@ -1607,17 +1607,31 @@ if (festivitiesSection) {
   }
 
 
-  /* ========================================
-     ADD WEDDING DATE TO PHONE CALENDAR
-  ======================================== */
+/* ========================================
+   ADD WEDDING DATE TO PHONE CALENDAR
+======================================== */
 
-  const weddingDateElements = document.querySelectorAll(".wedding-date");
+const weddingDateElements = document.querySelectorAll(".wedding-date");
 
-  weddingDateElements.forEach((element) => {
+weddingDateElements.forEach((element) => {
 
-    element.style.cursor = "pointer";
+  element.style.cursor = "pointer";
 
-    element.addEventListener("click", () => {
+  element.addEventListener("click", () => {
+
+    const eventTitle = "Wedding Of Kashmira & Amol";
+    const eventLocation =
+      "Maratha Bhavan, Opposite to Tarangan, Malnaka, Ratnagiri";
+
+    const eventDescription =
+      "Join us to celebrate the wedding of Kashmira and Amol.";
+
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    if (isIOS) {
+
+      // iPhone: Download native calendar invitation
 
       const calendarContent = [
         "BEGIN:VCALENDAR",
@@ -1628,38 +1642,51 @@ if (festivitiesSection) {
         "UID:kashmira-amol-wedding-20270421@gadre",
         "DTSTAMP:20261215T000000Z",
         "DTSTART:20270421T070000Z",
-        "SUMMARY:Wedding Of Kashmira & Amol",
-        "LOCATION: Maratha Bhavan, Opposite to Tarangan, Malnaka, Ratnagiri",
-        "DESCRIPTION:Join us to celebrate the wedding of Kashmira and Amol.",
+        "DTEND:20270421T090000Z",
+        "SUMMARY:" + eventTitle,
+        "LOCATION:" + eventLocation,
+        "DESCRIPTION:" + eventDescription,
         "END:VEVENT",
         "END:VCALENDAR"
       ].join("\r\n");
 
-      const calendarBlob = new Blob(
+      const blob = new Blob(
         [calendarContent],
         { type: "text/calendar;charset=utf-8" }
       );
 
-      const calendarURL = URL.createObjectURL(calendarBlob);
+      const url = URL.createObjectURL(blob);
 
-      const downloadLink = document.createElement("a");
+      const link = document.createElement("a");
 
-      downloadLink.href = calendarURL;
-      downloadLink.download = "Kashmira-Amol-Wedding.ics";
+      link.href = url;
+      link.download = "Kashmira-Amol-Wedding.ics";
 
-      document.body.appendChild(downloadLink);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
 
-      downloadLink.click();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
 
-      document.body.removeChild(downloadLink);
+    } else {
 
-      setTimeout(() => {
-        URL.revokeObjectURL(calendarURL);
-      }, 3000);
+      // Android / Desktop: Open Google Calendar
 
-    });
+      const googleCalendarURL =
+        "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+        "&text=" + encodeURIComponent(eventTitle) +
+        "&dates=20270421T070000Z/20270421T090000Z" +
+        "&details=" + encodeURIComponent(eventDescription) +
+        "&location=" + encodeURIComponent(eventLocation);
+
+      window.open(googleCalendarURL, "_blank");
+
+    }
 
   });
+
+});
+
 
   /* ========================================
      WEDDING GUEST WISHES FORM
