@@ -1398,19 +1398,7 @@ button {
 
 /* Wedding Date */
 
-.wedding-date {
- gap: 0;
-    font-family: "YatraOne", serif;
-    font-size: clamp(25px, 6vw, 42px);
-    margin: 5px 0;
-    letter-spacing: 2px;
-    color: #922c51;
-    display: flex;
-    border: 1px solid #b58a48;
-    border-radius: 50px;
-    padding: 5px 50px;
-    flex-direction: column;
-}
+
 .wedding-date {
     gap: 12px;
     font-family: "YatraOne", serif;
@@ -1419,6 +1407,7 @@ button {
     letter-spacing: 2px;
     color: #922c51;
     display: flex;
+    background-color: #b58a4817;
     flex-direction: row;
     align-items: center;
     justify-content: center;
