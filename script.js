@@ -1611,52 +1611,46 @@ if (festivitiesSection) {
    ADD WEDDING DATE TO PHONE CALENDAR
 ======================================== */
 
-const weddingDateElements = document.querySelectorAll(".wedding-date");
-
-weddingDateElements.forEach((element) => {
+document.querySelectorAll(".wedding-date").forEach((element) => {
 
   element.style.cursor = "pointer";
 
   element.addEventListener("click", () => {
 
-    const eventTitle = "Wedding Of Kashmira & Amol";
-    const eventLocation =
-      "Maratha Bhavan, Opposite to Tarangan, Malnaka, Ratnagiri";
+    const title = "Wedding Of Kashmira & Amol";
+    const location = "Maratha Bhavan, Opposite to Tarangan, Malnaka, Ratnagiri";
+    const description = "Join us to celebrate the wedding of Kashmira and Amol.";
 
-    const eventDescription =
-      "Join us to celebrate the wedding of Kashmira and Amol.";
-
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    const start = "20270421T070000Z";
+    const end = "20270421T090000Z";
 
     if (isIOS) {
 
-      // iPhone: Download native calendar invitation
-
-      const calendarContent = [
+      const ics = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Kashmira and Amol//Wedding Invitation//EN",
+        "PRODID:-//Kashmira and Amol//Wedding//EN",
         "CALSCALE:GREGORIAN",
         "BEGIN:VEVENT",
         "UID:kashmira-amol-wedding-20270421@gadre",
-        "DTSTAMP:20261215T000000Z",
-        "DTSTART:20270421T070000Z",
-        "DTEND:20270421T090000Z",
-        "SUMMARY:" + eventTitle,
-        "LOCATION:" + eventLocation,
-        "DESCRIPTION:" + eventDescription,
+        "DTSTAMP:20261216T000000Z",
+        `DTSTART:${start}`,
+        `DTEND:${end}`,
+        `SUMMARY:${title}`,
+        `LOCATION:${location}`,
+        `DESCRIPTION:${description}`,
         "END:VEVENT",
         "END:VCALENDAR"
       ].join("\r\n");
 
-      const blob = new Blob(
-        [calendarContent],
-        { type: "text/calendar;charset=utf-8" }
-      );
+      const blob = new Blob([ics], {
+        type: "text/calendar;charset=utf-8"
+      });
 
       const url = URL.createObjectURL(blob);
-
       const link = document.createElement("a");
 
       link.href = url;
@@ -1666,20 +1660,31 @@ weddingDateElements.forEach((element) => {
       link.click();
       link.remove();
 
-      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
 
     } else {
 
-      // Android / Desktop: Open Google Calendar
+      const params = new URLSearchParams({
+        action: "TEMPLATE",
+        text: title,
+        dates: `${start}/${end}`,
+        details: description,
+        location: location
+      });
 
-      const googleCalendarURL =
-        "https://calendar.google.com/calendar/render?action=TEMPLATE" +
-        "&text=" + encodeURIComponent(eventTitle) +
-        "&dates=20270421T070000Z/20270421T090000Z" +
-        "&details=" + encodeURIComponent(eventDescription) +
-        "&location=" + encodeURIComponent(eventLocation);
+      const calendarURL =
+        "https://calendar.google.com/calendar/render?" +
+        params.toString();
 
-      window.open(googleCalendarURL, "_blank");
+      const intentURL =
+        "intent://calendar.google.com/calendar/render?" +
+        params.toString() +
+        "#Intent;scheme=https;package=com.google.android.calendar;" +
+        "S.browser_fallback_url=" +
+        encodeURIComponent(calendarURL) +
+        ";end";
+
+      window.location.href = intentURL;
 
     }
 
