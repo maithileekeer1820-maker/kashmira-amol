@@ -1,234 +1,175 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Wedding Invitation</title>
-
   <!-- Image Preloading -->
   <link rel="preload" as="image" href="assets/left.png">
   <link rel="preload" as="image" href="assets/right.png">
-
+    <link rel="preload" as="image" href="assets/main.png">
   <!-- CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
+  <div id="desktop-message">
+    <img src="assets/desktop-lotus.png" alt="" class="desktop-lotus">
+        <img src="assets/logo.png" alt="Kashmira & Amol" class="desktop-logo">
+  <div class="desktop-message-content">
+    <h1>Our Wedding Invitation,<br>Best Viewed on Mobile</h1>
+    <p>
+      This experience has been specially designed for mobile devices.
+      Please open this invitation on your smartphone to enjoy the celebration.
+    </p>
+    <span>With love, Kashmira & Amol</span>
+  </div>
+</div>
   <!-- ========================================
        FIRST SCREEN / INTRO
   ========================================= -->
-
   <main class="intro-section">
-
     <!-- OPENING COVER -->
-
     <section class="cover-screen" id="cover-screen">
-
       <button
         type="button"
         class="cover-trigger"
         id="open-invitation"
         aria-label="Tap to open wedding invitation"
       >
-
         <img
           src="assets/main.png"
           alt="Wedding Invitation"
           class="main-invitation-image"
         >
-
         <span class="tap-to-open">
           Tap to Open
         </span>
-
       </button>
-
       <div class="door door-left"></div>
       <div class="door door-right"></div>
-
     </section>
-
-
     <!-- ========================================
          INVITATION SCREEN
     ========================================= -->
-
     <section class="invitation-screen" id="invitation-screen">
-
       <img
         src="assets/lotus-garland.png"
         alt=""
         class="lotus-garland"
       >
-
       <img
         src="assets/last.png"
         alt=""
         class="last"
       >
-
       <!-- GANESHA AND MANTRA -->
-
       <div class="ganesha-group">
-
         <img
           src="assets/Ganesha.gif"
           alt="Lord Ganesha"
           class="ganesha-image"
         >
-
         <p class="ganesha-mantra">
           ॥ श्री गणेशाय नमः ॥
         </p>
-
       </div>
-
-
       <!-- INVITATION HEADING -->
-
       <div class="invitation-heading">
-
         <span class="heading-small">
           श्री गणेशाच्या मंगलमय आशिर्वादाने
         </span>
-
         <span class="heading-family m-15">
           आमच्या कुटुंबात एका नव्या नात्याची सुरुवात होत आहे,<br>
           यासाठी आपणांस
         </span>
-
         <span class="heading-main">
           सस्नेह निमंत्रण!
         </span>
-
         <span class="heading-family m-15">
-          या शुभविवाह सोहळ्याच्या आनंदमयी क्षणी आपण सहपरिवार उपस्थित राहून वधू-वरांस शुभाशिर्वाद द्यावेत.
+          या शुभविवाह सोहळ्याच्या आनंदमयी क्षणी आपण सहपरिवार<br> उपस्थित राहून वधू-वरांस शुभाशिर्वाद द्यावेत.
         </span>
-
         <span class="heading-small m-15">
           चौगुले व देसाई परिवार
         </span>
-
       </div>
-
     </section>
-
   </main>
-
-
   <!-- ========================================
        WEDDING DETAILS SECTION
   ========================================= -->
-
   <section class="wedding-details" id="wedding-details">
-
     <div class="wedding-details-content">
-
       <p class="details-intro fade-in-section">
         आमच्या येथे श्रीकृपेकरून
       </p>
-
       <div class="bride-details">
-
         <h2 class="fade-in-section" style="margin-left: -67px;">
           <small>चि. सौ. कां.</small> कश्मिरा
         </h2>
-
         <p class="fade-in-section">
           <strong>
             श्री. व सौ. अन्वेक्षा श्रीकृष्ण (राजू) चौगुले<br>
             यांची कन्या
           </strong>
         </p>
-
       </div>
-
       <div class="couple-divider fade-in-section">
         आणि
       </div>
-
       <div class="groom-details">
-
         <h2 class="fade-in-section">
           <small>चि.</small> अमोल
         </h2>
-
         <p class="fade-in-section">
           <strong>
             श्री. व सौ. सुवर्णा नारायण रामचंद्र देसाई <br>
             यांचे सुपुत्र
           </strong>
         </p>
-
       </div>
-
       <div class="invitation-message">
-
         <p class="fade-in-section">
           यांचा
-
           <img
             src="assets/shubhvivah.png"
             class="shubhvivah"
           >
         </p>
-
       </div>
-
     </div>
-
   </section>
-
-
   <!-- ========================================
        SAVE THE DATE / VIVAH MUHURTA
   ========================================= -->
-
   <section class="save-date-section" id="save-date">
-
     <div class="save-date-content">
-
       <p class="save-date-heading fade-in-section">
         विवाह मुहूर्त
       </p>
-
       <!-- <h2 class="save-date-subheading fade-in-section">
         एका नव्या प्रवासाची मंगलमय सुरुवात
       </h2> -->
-
       <span class="wedding-date fade-in-section">
   <img src="assets/calendar.png" class="calendar-icon" alt="">
-
   <span class="date-text">
     २१ एप्रिल २०२७
-   
   </span>
 </span>
  <span class="tap-date">Tap to save the date.</span>
-
       <p class="wedding-time fade-in-section">
         बुधवार | दु. १२:३८
       </p>
-
       <div class="venue-details">
-
         <p class="venue-heading fade-in-section">
           विवाह स्थळ
         </p>
-
         <h3 class="venue-name fade-in-section">
           <img src="assets/map-pin.png" class="map-pin">
           मराठा भवन
         </h3>
-
         <p class="venue-address fade-in-section">
           तारांगण समोर, माळनाका, रत्नागिरी.
         </p>
-
         <a
           class="map-link"
           href="https://maps.app.goo.gl/8kghoGT3wxigdf3t8"
@@ -237,106 +178,70 @@
           <img src="assets/send.png" alt="">
           Open in Google Maps
         </a>
-
       </div>
-
     </div>
-
     <!-- BOTTOM DECORATION -->
     <img src="assets/last.png" alt="" class="last">
-
   </section>
-
-
   <!-- ========================================
        WEDDING FESTIVITIES SECTION
   ========================================= -->
-
   <section class="festivities-section" id="festivities">
-
     <div class="festivities-content">
-
       <span class="festivities-heading fade-in-section">
         वैवाहिक कार्यक्रम
       </span>
-
       <p class="festivities-bottom-subtitle fade-in-section">
         <img src="assets/swipe.gif" class="swipe">
         Swipe the festivities
       </p>
-
       <!-- CAROUSEL -->
-
       <div class="festivities-carousel" id="festivities-carousel">
-
         <div class="festivities-track" id="festivities-track">
-
           <div class="festivity-card" data-index="0">
             <img src="assets/engagement.png" alt="Engagement">
           </div>
-
           <div class="festivity-card" data-index="1">
             <img src="assets/sangeet.png" alt="Sangeet">
           </div>
-
           <div class="festivity-card" data-index="2">
             <img src="assets/mehendi.png" alt="Mehendi">
           </div>
-
           <div class="festivity-card" data-index="3">
             <img src="assets/haldi.png" alt="Haldi">
           </div>
-
           <div class="festivity-card" data-index="4">
             <img src="assets/vivah.png" alt="Vivah">
           </div>
-
           <div class="festivity-card" data-index="5">
             <img src="assets/reception.png" alt="Reception">
           </div>
-
         </div>
-
       </div>
-
       <!-- NAVIGATION DOTS -->
-
       <div class="festivities-dots" id="festivities-dots">
-
         <button class="festivity-dot active" data-index="0" aria-label="Engagement"></button>
         <button class="festivity-dot" data-index="1" aria-label="Sangeet"></button>
         <button class="festivity-dot" data-index="2" aria-label="Mehendi"></button>
         <button class="festivity-dot" data-index="3" aria-label="Haldi"></button>
         <button class="festivity-dot" data-index="4" aria-label="Vivah"></button>
         <button class="festivity-dot" data-index="5" aria-label="Reception"></button>
-
       </div>
-
     </div>
-
     <!-- BOTTOM DECORATION -->
     <img src="assets/last.png" alt="" class="last">
-
   </section>
-
-
 <!-- ========================================
      GUEST WISHES
 ======================================== -->
-
 <section id="guest-wishes" class="guest-message-section">
-
   <div class="guest-message-content">
-
     <h2>Send Us Your Wishes</h2>
-
     <p>
       Your blessings and wishes will make our special day
       even more memorable.
     </p>
-
     <form id="guestMessageForm">
-
       <input
         type="text"
         id="guestName"
@@ -345,7 +250,6 @@
         maxlength="100"
         required
       >
-
       <textarea
         id="guestMessage"
         name="message"
@@ -354,7 +258,6 @@
         maxlength="2000"
         required
       ></textarea>
-
       <!-- Spam protection -->
       <input
         type="text"
@@ -364,177 +267,114 @@
         tabindex="-1"
         autocomplete="off"
       >
-
       <button type="submit" id="sendMessageBtn">
         SEND WISHES
       </button>
-
       <p id="formStatus" aria-live="polite"></p>
-
     </form>
-
   </div>
-
   <!-- BOTTOM DECORATION -->
     <img src="assets/last.png" alt="" class="last">
-
 </section>
-
-
   <!-- ========================================
        FAMILY REGARDS SECTION
   ========================================= -->
-
   <section class="regards-section" id="regards">
-
     <div class="regards-content">
-
       <h2 class="regards-heading fade-in-section">
         आग्रहाचे निमंत्रण
       </h2>
-
       <!-- CONTACT TITLE -->
-
       <div class="regards-contact-heading fade-in-section">
-
         <span class="regards-divider"></span>
-
         <p>
           निमंत्रक
         </p>
-
         <span class="regards-divider"></span>
-
       </div>
-
-
       <!-- CONTACT NUMBERS -->
-
       <div class="regards-contacts">
-
         <div class="regards-contact fade-in-section">
-
           <p class="contact-name">
             चिन्मय चौगुले
           </p>
-
           <a href="tel:+919699464616" class="contact-number">
             <img src="assets/phone.png" alt="Call" class="contact-icon">
             +91 96994 64616
           </a>
-
         </div>
-
-
         <div class="regards-contact fade-in-section">
-
           <p class="contact-name">
             पार्थ चौगुले
           </p>
-
           <a href="tel:+917083010506" class="contact-number">
             <img src="assets/phone.png" alt="Call" class="contact-icon">
             +91 70830 10506
           </a>
-
         </div>
-
       </div>
-
-
       <!-- CLOSING -->
-
       <div class="regards-closing fade-in-section">
-
         <p class="regards-thankyou">
           अगत्याचे निमंत्रण स्वीकारून उपस्थित राहावे,<br>
           ही विनंती.
         </p>
-
         <h2 class="regards-family">
           चौगुले परिवार
         </h2>
-
       </div>
-
     </div>
-
+     <!-- BOTTOM DECORATION -->
+    <img src="assets/last.png" alt="" class="last">
   </section>
-
-
   <!-- ========================================
        LOCATION / HOW TO REACH
   ========================================= -->
-
   <section class="location-section" id="location">
-
     <div class="location-content">
-
       <p class="location-label fade-in-section">
         <span class="regards-divider"></span>
         वधूचे
         <span class="regards-divider"></span>
       </p>
-
       <span class="location-heading fade-in-section">
         निवास्थान
       </span>
-
-
       <!-- MAP IMAGE -->
-
       <div class="location-map fade-in-section">
-
         <a
           href="https://www.google.com/maps/search/?api=1&query=Raj+Vilas+Palace+Amer+Road+Jaipur+302002"
           target="_blank"
           rel="noopener"
           class="map-image-link"
         >
-
           <img
             src="assets/map.png"
             alt="Map showing the venue location"
             class="location-map-image"
           >
-
         </a>
-
       </div>
-
-
       <!-- VENUE DETAILS -->
-
       <div class="location-details">
-
         <h3 class="location-venue-name fade-in-section">
           चौगुले निवासस्थान
         </h3>
-
         <p class="location-address fade-in-section">
-          साठरे बांबर, नवीन वसाहत, MSEB ऑफिसजवळ, पाली, रत्नागिरी – ४१५८०३.
+          साठरे बांबर, नवीन वसाहत, MSEB ऑफिसजवळ,<br> पाली, रत्नागिरी – ४१५८०३.
         </p>
-
       </div>
-
-
       <!-- BUTTONS -->
-
       <div class="location-buttons fade-in-section">
-
         <a
           href="https://maps.app.goo.gl/gXkoD9Qywh8MfLMq5"
           target="_blank"
           rel="noopener"
           class="location-button directions-button"
         >
-
           <img src="assets/arrow.png" alt="" class="directions-icon">
-
           GET DIRECTIONS
-
         </a>
-
         <button
           type="button"
           class="location-button copy-button"
@@ -542,38 +382,18 @@
         >
           COPY ADDRESS
         </button>
-
       </div>
-
     </div>
-
     <!-- BOTTOM DECORATION -->
     <img src="assets/last.png" alt="" class="last">
-
   </section>
-
-
-  
   <!-- NEXT SECTION NAVIGATION -->
-
   <button id="section-next" class="section-next" aria-label="Go to next section">
-
-    <img src="assets/next-arrow.png" alt="Next section">
-
-    
-
-  </button>
-
-
+  <img src="assets/next-arrow.png" alt="Next section">
+</button>
   <!-- FLOATING ROSE PETALS -->
-
   <div class="petal-container" id="petal-container"></div>
-
-
   <!-- JAVASCRIPT -->
-
   <script src="script.js"></script>
-
 </body>
-
 </html>
