@@ -1277,7 +1277,7 @@ button {
   overflow: hidden;
   background-image: url("assets/cards-bg.png");
   background-size: cover;
-  background-position: center;
+  background-position: top;
   background-repeat: no-repeat;
   display: flex;
   align-items: center;
