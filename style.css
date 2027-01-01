@@ -1,7 +1,8 @@
 html {
-  scroll-behavior: auto;
-  overscroll-behavior-y: none;
+  scroll-behavior: smooth;
+  overscroll-behavior-y: auto;
 }
+
 /* ========================================
    YatraOne
 ======================================== */
@@ -12,6 +13,7 @@ html {
   font-style: normal;
   font-display: swap;
 }
+
 /* ========================================
    CINZEL
 ======================================== */
@@ -22,6 +24,7 @@ html {
   font-style: normal;
   font-display: swap;
 }
+
 @font-face {
   font-family: "Cinzel";
   src: url("./fonts/cinzel/Cinzel-Medium.ttf") format("truetype");
@@ -29,6 +32,7 @@ html {
   font-style: normal;
   font-display: swap;
 }
+
 @font-face {
   font-family: "Cinzel";
   src: url("./fonts/cinzel/Cinzel-SemiBold.ttf") format("truetype");
@@ -36,6 +40,7 @@ html {
   font-style: normal;
   font-display: swap;
 }
+
 @font-face {
   font-family: "Cinzel";
   src: url("./fonts/cinzel/Cinzel-Bold.ttf") format("truetype");
@@ -43,9 +48,35 @@ html {
   font-style: normal;
   font-display: swap;
 }
+
 /* ========================================
-   NOTO SERIF DEVANAGARI
+   Noto Serif Devanagari
 ======================================== */
+
+@font-face {
+  font-family: "Noto Serif Devanagari";
+  src: url("./fonts/noto_serif_devanagari/NotoSerifDevanagari-Thin.ttf") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Serif Devanagari";
+  src: url("./fonts/noto_serif_devanagari/NotoSerifDevanagari-ExtraLight.ttf") format("truetype");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Serif Devanagari";
+  src: url("./fonts/noto_serif_devanagari/NotoSerifDevanagari-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
 @font-face {
   font-family: "Noto Serif Devanagari";
   src: url("./fonts/noto_serif_devanagari/NotoSerifDevanagari-Regular.ttf") format("truetype");
@@ -53,6 +84,7 @@ html {
   font-style: normal;
   font-display: swap;
 }
+
 @font-face {
   font-family: "Noto Serif Devanagari";
   src: url("./fonts/noto_serif_devanagari/NotoSerifDevanagari-Medium.ttf") format("truetype");
@@ -60,6 +92,7 @@ html {
   font-style: normal;
   font-display: swap;
 }
+
 @font-face {
   font-family: "Noto Serif Devanagari";
   src: url("./fonts/noto_serif_devanagari/NotoSerifDevanagari-SemiBold.ttf") format("truetype");
@@ -67,36 +100,48 @@ html {
   font-style: normal;
   font-display: swap;
 }
-/* ========================================
-   SAHITYA FONT
-======================================== */
+
 @font-face {
-  font-family: "Sahitya";
-  src: url("./fonts/sahitya/Sahitya-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Sahitya";
-  src: url("./fonts/sahitya/Sahitya-Bold.ttf") format("truetype");
+  font-family: "Noto Serif Devanagari";
+  src: url("./fonts/noto_serif_devanagari/NotoSerifDevanagari-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
+
+@font-face {
+  font-family: "Noto Serif Devanagari";
+  src: url("./fonts/noto_serif_devanagari/NotoSerifDevanagari-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Serif Devanagari";
+  src: url("./fonts/noto_serif_devanagari/NotoSerifDevanagari-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ========================================
    DESKTOP-ONLY MESSAGE
 ======================================== */
 #desktop-message {
   display: none;
 }
+
 @media (min-width: 768px) {
   body {
-    overflow: hidden !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
   }
+
   body>*:not(#desktop-message) {
-    display: none !important;
+    display: block;
   }
+
   #desktop-message {
     flex-direction: column;
     display: flex;
@@ -113,6 +158,7 @@ html {
     padding: 0 0 40px;
     box-sizing: border-box;
   }
+
   .desktop-lotus {
     position: absolute;
     top: 0;
@@ -123,14 +169,17 @@ html {
     pointer-events: none;
     z-index: 1;
   }
+
   .desktop-message-content {
     position: relative;
     z-index: 2;
   }
+
   .desktop-message-content {
     max-width: 600px;
     color: #f8f5ef;
   }
+
   .desktop-message-content h1 {
     font-family: "Cinzel", serif;
     font-size: clamp(32px, 4vw, 44px);
@@ -139,6 +188,7 @@ html {
     margin-bottom: 24px;
     color: #922c51;
   }
+
   .desktop-message-content p {
     font-family: "Cormorant Garamond", serif;
     font-size: 22px;
@@ -146,12 +196,14 @@ html {
     margin-bottom: 30px;
     color: #241b19;
   }
+
   .desktop-message-content span {
     font-family: "YatraOne", serif;
     font-size: 20px;
     color: #b58a48;
   }
 }
+
 .desktop-logo {
   width: 150px;
   max-width: 40%;
@@ -159,6 +211,7 @@ html {
   object-fit: contain;
   margin-bottom: 30px;
 }
+
 .intro-section,
 #wedding-details,
 #save-date,
@@ -169,15 +222,18 @@ html {
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
+
 #festivities-carousel {
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
+
 #festivities-carousel.dragging {
   cursor: grabbing;
 }
+
 /* ========================================
    DOORS LOAD FIRST
 ======================================== */
@@ -188,23 +244,29 @@ body:not(.doors-loaded) .location-section,
 body:not(.doors-loaded) .regards-section {
   visibility: hidden;
 }
+
 /* Prevent other section background images
    from loading before the doors */
 body:not(.doors-loaded) .wedding-details {
   background-image: none;
 }
+
 body:not(.doors-loaded) .save-date-section {
   background-image: none;
 }
+
 body:not(.doors-loaded) .festivities-section {
   background-image: none;
 }
+
 body:not(.doors-loaded) .location-section {
   background-image: none;
 }
+
 body:not(.doors-loaded) .regards-section {
   background-image: none;
 }
+
 /* ========================================
    FIXED SECTION NAVIGATION
 ======================================== */
@@ -223,43 +285,53 @@ body:not(.doors-loaded) .regards-section {
   cursor: pointer;
   transition: opacity 0.3s ease;
 }
+
 .section-next img {
   height: 68px;
   width: auto;
   display: block;
   animation: arrowFloat 2s ease-in-out infinite;
 }
+
 @keyframes arrowFloat {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-10px);
   }
 }
+
 .section-next span {
   display: none;
-  font-family: "Sahitya", serif;
+  font-family: "Noto Serif Devanagari", serif;
   font-size: 15px;
   color: #922c51;
   letter-spacing: 1px;
   font-weight: 700;
 }
+
 .section-next.is-last img {
   display: none;
 }
+
 .section-next.is-last span {
   display: block;
 }
+
 @media (max-width: 767px) {
   .section-next {
     bottom: 15px;
   }
+
   .section-next img {
     height: 68px;
   }
 }
+
 /* Hide next button initially */
 #section-next {
   opacity: 0;
@@ -267,25 +339,31 @@ body:not(.doors-loaded) .regards-section {
   pointer-events: none;
   transition: opacity 0.6s ease, visibility 0.6s ease;
 }
+
 /* Show after intro section is active */
 #section-next.is-visible {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
+
 /* Slowly floating arrow */
 #section-next img {
   animation: arrowFloat 2.5s ease-in-out infinite;
 }
+
 @keyframes arrowFloat {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-10px);
   }
 }
+
 /* ========================================
    RESET & BASE
 ======================================== */
@@ -294,6 +372,7 @@ body:not(.doors-loaded) .regards-section {
   padding: 0;
   box-sizing: border-box;
 }
+
 html,
 body {
   width: 100%;
@@ -304,31 +383,37 @@ body {
   overscroll-behavior-y: auto;
   scroll-behavior: smooth;
 }
+
 html {
   scroll-snap-type: y mandatory;
 }
+
 .wedding-details,
 .save-date-section {
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
+
 body {
   position: relative;
   background: #f8f5ef;
   color: #241b19;
-  font-family: "Sahitya", serif;
+  font-family: "Noto Serif Devanagari", serif;
   background-image: url(assets/texture-paper.jpg);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
+
 img {
   display: block;
   max-width: 100%;
 }
+
 button {
   font-family: inherit;
 }
+
 /* ========================================
    COMMON FADE-IN ANIMATION
 ======================================== */
@@ -336,9 +421,11 @@ button {
   opacity: 0;
   transition: opacity 1.2s ease;
 }
+
 .fade-in-section.visible {
   opacity: 1;
 }
+
 /* ========================================
    FIRST SCREEN / INTRO
 ======================================== */
@@ -350,6 +437,7 @@ button {
   min-height: 600px;
   overflow: hidden;
 }
+
 /* ========================================
    INVITATION SCREEN / PAPER BACKGROUND
    The invitation stays inside the first
@@ -370,6 +458,7 @@ button {
   visibility: visible;
   pointer-events: none;
 }
+
 /* ========================================
    OPENING COVER SCREEN
 ======================================== */
@@ -390,6 +479,7 @@ button {
     opacity 1.2s ease,
     visibility 1.2s ease;
 }
+
 /* ========================================
    MAIN INVITATION IMAGE
 ======================================== */
@@ -413,6 +503,7 @@ button {
     opacity 1.5s ease,
     transform 1.5s cubic-bezier(0.65, 0, 0.35, 1);
 }
+
 .main-invitation-image {
   width: 100%;
   height: 100%;
@@ -422,6 +513,7 @@ button {
   -webkit-user-drag: none;
   pointer-events: none;
 }
+
 /* ========================================
    TAP TO OPEN PILL
 ======================================== */
@@ -448,11 +540,13 @@ button {
     opacity 0.5s ease,
     transform 0.5s ease;
 }
+
 .cover-screen.opening .tap-to-open {
   opacity: 0;
   transform: translate(-50%, 10px);
   pointer-events: none;
 }
+
 /* ========================================
    LEFT & RIGHT DOORS
 ======================================== */
@@ -471,27 +565,32 @@ button {
     transform 1.65s cubic-bezier(0.65, 0, 0.35, 1),
     opacity 1.5s ease;
 }
+
 .door-left {
   left: 0;
   background-image: url("assets/left.png");
   background-position: right center;
   transform-origin: left center;
 }
+
 .door-right {
   right: 0;
   background-image: url("assets/right.png");
   background-position: left center;
   transform-origin: right center;
 }
+
 /* ========================================
    DOORS OPEN IN OPPOSITE DIRECTIONS
 ======================================== */
 .cover-screen.opening .door-left {
   transform: perspective(1200px) rotateY(-115deg);
 }
+
 .cover-screen.opening .door-right {
   transform: perspective(1200px) rotateY(115deg);
 }
+
 /* ========================================
    DOORS + MAIN IMAGE ZOOM AND FADE OUT
 ======================================== */
@@ -501,17 +600,20 @@ button {
     perspective(1200px) rotateY(-115deg) scale(1.3);
   pointer-events: none;
 }
+
 .cover-screen.exit-animation .door-right {
   opacity: 0;
   transform:
     perspective(1200px) rotateY(115deg) scale(1.3);
   pointer-events: none;
 }
+
 .cover-screen.exit-animation .cover-trigger {
   opacity: 0;
   transform: scale(1.65);
   pointer-events: none;
 }
+
 /* ========================================
    COVER DISAPPEARS COMPLETELY
 ======================================== */
@@ -520,6 +622,7 @@ button {
   visibility: hidden;
   pointer-events: none;
 }
+
 /* ========================================
    TOP LOTUS GARLAND
 ======================================== */
@@ -537,10 +640,12 @@ button {
     opacity 0.8s ease,
     transform 0.8s ease;
 }
+
 .invitation-screen.decorations-visible .lotus-garland {
   opacity: 1;
   transform: translateY(0);
 }
+
 /* ========================================
    BOTTOM LOTUS DECORATION
 ======================================== */
@@ -558,10 +663,12 @@ button {
     opacity 0.8s ease,
     transform 0.8s ease;
 }
+
 .invitation-screen.decorations-visible .last {
   opacity: 1;
   transform: translateY(0);
 }
+
 /* ========================================
    GANESHA + MANTRA GROUP
 ======================================== */
@@ -582,6 +689,7 @@ button {
     transform 1.8s cubic-bezier(0.16, 1, 0.3, 1),
     top 1.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 /* ========================================
    GANESHA ZOOM-IN WHILE DOORS OPEN
 ======================================== */
@@ -589,6 +697,7 @@ button {
   opacity: 1;
   transform: scale(1);
 }
+
 /* ========================================
    GANESHA IMAGE
 ======================================== */
@@ -598,6 +707,7 @@ button {
   height: auto;
   object-fit: contain;
 }
+
 /* ========================================
    MARATHI MANTRA
 ======================================== */
@@ -610,6 +720,7 @@ button {
   line-height: 1.5;
   color: #922c51;
 }
+
 /* ========================================
    GANESHA + MANTRA MOVE UP
 ======================================== */
@@ -617,6 +728,7 @@ button {
   top: 3%;
   transform: scale(0.68);
 }
+
 /* ========================================
    FINAL INVITATION HEADING
 ======================================== */
@@ -638,33 +750,39 @@ button {
     opacity 1.4s ease,
     transform 1.4s ease;
 }
+
 /* ========================================
    HEADING TEXT
 ======================================== */
 .heading-small {
-  font-family: "Sahitya", serif;
+  font-family: "Noto Serif Devanagari", serif;
   font-size: clamp(23px, 5vw, 32px);
   font-weight: 700;
   line-height: 1.2;
   color: #922c51;
 }
+
 .heading-family {
   display: block;
   line-height: 30px;
-  font-family: "Sahitya", serif;
+  font-family: "Noto Serif Devanagari", serif;
   font-size: clamp(17px, 4vw, 25px);
-  font-weight: 700;
+
   color: #222;
 }
+
 .m-0 {
   margin-top: 0 !important;
 }
+
 .m-15 {
   margin-top: 15px !important;
 }
+
 .m-10 {
   margin-top: 10px !important;
 }
+
 .heading-main {
   display: block;
   margin-top: 20px;
@@ -675,6 +793,7 @@ button {
   color: #922c51;
   text-align: center;
 }
+
 /* .heading-main::after {
   content: "";
   display: block;
@@ -694,6 +813,7 @@ button {
 .invitation-screen.heading-visible .invitation-heading {
   opacity: 1;
 }
+
 /* ========================================
    NATURAL FALLING ROSE PETALS
 ======================================== */
@@ -711,11 +831,13 @@ button {
   visibility: hidden;
   transition: opacity 1s ease;
 }
+
 #petal-container.petals-visible,
 .petal-container.petals-visible {
   opacity: 1;
   visibility: visible;
 }
+
 /* ========================================
    TWO-TONE ROSE PETALS
 ======================================== */
@@ -734,6 +856,7 @@ button {
   filter: drop-shadow(0 1px 2px rgba(150, 40, 75, 0.15));
   will-change: transform, opacity;
 }
+
 /* Dark pink alternate petals */
 .rose-petal:nth-child(even) {
   background: linear-gradient(135deg,
@@ -741,6 +864,7 @@ button {
       #df4778 55%,
       #b92358 100%);
 }
+
 /* ========================================
    FALL FROM TOP TO BOTTOM
 ======================================== */
@@ -749,27 +873,34 @@ button {
     transform: translate3d(0, -5vh, 0) rotate(0deg);
     opacity: 0;
   }
+
   8% {
     opacity: 0.8;
   }
+
   25% {
     transform: translate3d(25px, 25vh, 0) rotate(100deg);
   }
+
   50% {
     transform: translate3d(-20px, 50vh, 0) rotate(200deg);
     opacity: 0.75;
   }
+
   75% {
     transform: translate3d(30px, 75vh, 0) rotate(290deg);
   }
+
   92% {
     opacity: 0.6;
   }
+
   100% {
     transform: translate3d(-15px, 110vh, 0) rotate(360deg);
     opacity: 0;
   }
 }
+
 /* ========================================
    WEDDING DETAILS SECTION
    NORMAL PAGE FLOW - NOT FIXED
@@ -793,6 +924,7 @@ button {
   pointer-events: auto;
   z-index: 1;
 }
+
 /* ========================================
    WEDDING DETAILS CONTENT
 ======================================== */
@@ -806,24 +938,28 @@ button {
   text-align: center;
   color: #922c51;
 }
+
 /* ========================================
    INTRO
 ======================================== */
 .details-intro {
-  font-family: "Sahitya", serif;
+  font-family: "Noto Serif Devanagari", serif;
   font-size: clamp(16px, 3.5vw, 29px);
   font-weight: 700;
   letter-spacing: 1px;
 }
+
 /* ========================================
    BRIDE AND GROOM
 ======================================== */
 .bride-details {
-  margin-top: 17px;
+  margin-top: 25px;
 }
+
 .groom-details h2 {
   margin-top: -5px;
 }
+
 .bride-details h2,
 .groom-details h2 {
   font-family: "YatraOne", serif;
@@ -832,30 +968,36 @@ button {
   color: #922c51;
   margin-bottom: 8px;
 }
+
 .bride-details p,
 .groom-details p {
-  font-family: "Sahitya", serif;
-  font-size: 14.5px;
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: 13.5px;
   line-height: 1.5;
   color: #3b2927;
 }
+
 .bride-details strong,
 .groom-details strong {
-  font-weight: 700;
+  font-weight: 600;
 }
+
 .shubhvivah {
   width: 55%;
   display: block;
   margin-inline: auto;
 }
+
 @media (max-width: 768px) {
   .bride-details h2 small {
     font-size: 12px;
   }
+
   .groom-details h2 small {
     font-size: 12px;
   }
 }
+
 /* ========================================
    COUPLE DIVIDER
 ======================================== */
@@ -865,6 +1007,7 @@ button {
   color: #b58a48;
   margin: 5px 0;
 }
+
 /* ========================================
    INVITATION MESSAGE
 ======================================== */
@@ -872,13 +1015,15 @@ button {
   max-width: 520px;
   margin-top: 30px;
 }
+
 .invitation-message p {
-  font-family: "Sahitya", serif;
+  font-family: "Noto Serif Devanagari", serif;
   font-size: clamp(16px, 3.8vw, 25px);
   line-height: 1.5;
   font-weight: 700;
   color: #922c51;
 }
+
 /* ========================================
    MOBILE RESPONSIVE
 ======================================== */
@@ -887,47 +1032,58 @@ button {
     min-height: 100vh;
     min-height: 100dvh;
   }
+
   .tap-to-open {
     bottom: 8%;
     padding: 10px 24px;
     font-size: 10px;
     letter-spacing: 1.8px;
   }
+
   .ganesha-image {
     width: 40vw;
     max-height: 22vh;
   }
+
   .ganesha-mantra {
     margin-top: 10px;
     font-size: 19px;
   }
+
   .invitation-screen.ganesha-settled .ganesha-group {
     top: 3%;
     transform: scale(0.68);
   }
+
   .invitation-heading {
     top: 30%;
   }
+
   .heading-small {
     font-size: 20px;
   }
+
   .heading-main {
     font-size: 40px;
     letter-spacing: 0;
   }
+
   .wedding-details {
     padding: 20px 22px;
     background-position: center;
   }
+
   .wedding-details-content {
     width: 100%;
     margin-top: -43px;
   }
+
   .bride-details h2,
   .groom-details h2 {
     font-size: 30px;
     margin-left: -37px;
   }
+
   /* .couple-divider {
     margin: 5px 0;
   } */
@@ -935,6 +1091,7 @@ button {
     margin-top: 8px;
   }
 }
+
 /* ========================================
    TABLET & DESKTOP
 ======================================== */
@@ -943,20 +1100,25 @@ button {
     width: 190px;
     max-height: 240px;
   }
+
   .invitation-heading {
     font-size: 42px;
   }
+
   .heading-small {
     font-size: 29px;
   }
+
   .heading-main {
     font-size: 68px;
   }
 }
+
 /* ========================================
    REDUCED MOTION
 ======================================== */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -964,16 +1126,20 @@ button {
     animation-duration: 0.01ms !important;
   }
 }
+
 @media (max-width: 767px) {
   .regards-content {
     width: 100%;
   }
+
   .regards-section {
     justify-content: center;
   }
 }
+
 /* Mobile viewport and section sizing overrides. Desktop rules above remain intact. */
 @media (max-width: 767px) {
+
   html,
   body {
     width: 100%;
@@ -982,6 +1148,7 @@ button {
     scroll-snap-type: y mandatory;
     overscroll-behavior-y: none;
   }
+
   .intro-section,
   #wedding-details,
   #save-date,
@@ -995,57 +1162,73 @@ button {
     scroll-snap-align: start;
     scroll-snap-stop: always;
   }
+
   .intro-section {
     min-height: 0;
   }
+
   .cover-screen {
     height: 100vh;
     height: 100dvh;
   }
+
   #save-date {
     padding: clamp(16px, 4dvh, 35px) clamp(16px, 5vw, 24px);
   }
+
   .save-date-content {
     max-height: 100%;
     padding-top: 0;
   }
+
   #festivities {
     padding: clamp(12px, 3dvh, 30px) clamp(8px, 3vw, 20px);
   }
+
   .festivities-heading {
     margin-top: clamp(0px, 2dvh, 18px);
   }
+
   .festivities-carousel {
     height: clamp(180px, 48dvh, 460px);
     margin-top: clamp(8px, 2dvh, 20px);
   }
+
   .festivities-dots {
     margin-top: clamp(8px, 1.5dvh, 18px);
   }
+
   .festivities-bottom-subtitle {
     margin-top: clamp(8px, 2dvh, 20px);
   }
+
   #location,
   #regards {
     padding: clamp(14px, 3dvh, 25px) clamp(14px, 5vw, 24px);
   }
+
   .location-content {
     margin-top: -80px;
   }
+
   .location-map {
     width: min(75%, 330px);
     margin-top: clamp(10px, 2dvh, 20px);
   }
+
   .location-details {
     margin-top: clamp(10px, 2dvh, 22px);
   }
+
   .location-buttons {
     margin-top: 0;
   }
+
   .regards-content {
     width: min(100%, 430px);
   }
 }
+
 /* ========================================
    MOBILE PETAL SIZE
 ======================================== */
@@ -1055,6 +1238,7 @@ button {
     height: 10px;
   }
 }
+
 /* ========================================
    SAVE THE DATE SECTION
 ======================================== */
@@ -1075,6 +1259,7 @@ button {
   text-align: center;
   color: #922c51;
 }
+
 /* ========================================
    SAVE THE DATE CONTENT
 ======================================== */
@@ -1087,6 +1272,7 @@ button {
   flex-direction: column;
   align-items: center;
 }
+
 /* Main Heading */
 .save-date-heading {
   font-family: "YatraOne", serif;
@@ -1094,6 +1280,7 @@ button {
   letter-spacing: 4px;
   color: #b58a48;
 }
+
 .save-date-heading::after {
   content: "";
   display: block;
@@ -1102,25 +1289,28 @@ button {
   margin: 5px auto 0;
   background: linear-gradient(to right, transparent, #b58a48, transparent);
 }
+
 /* Subtitle */
 .save-date-subheading {
-  font-family: "Sahitya", serif;
+  font-family: "Noto Serif Devanagari", serif;
   font-size: clamp(17px, 4vw, 34px);
   font-weight: 700;
   color: #3b2927;
 }
+
 /* Decorative Divider */
 .save-date-divider {
   margin: 18px 0;
-  font-family: "Sahitya", serif;
+  font-family: "Noto Serif Devanagari", serif;
   font-size: 30px;
   color: #b58a48;
 }
+
 /* Wedding Date */
 .wedding-date {
   gap: 12px;
   font-family: "YatraOne", serif;
-  font-size: clamp(25px, 7vw, 42px);
+  font-size: clamp(25px, 5.5vw, 42px);
   margin: 5px 0;
   letter-spacing: 2px;
   color: #922c51;
@@ -1133,17 +1323,20 @@ button {
   border-radius: 50px;
   padding: 5px 25px;
 }
+
 .calendar-icon {
-  width: 30px;
-  height: 30px;
+  width: 20px;
+  height: 20px;
   object-fit: contain;
   flex-shrink: 0;
 }
+
 .date-text {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
+
 .tap-date {
   font-family: "Cinzel", serif;
   font-size: 11px;
@@ -1151,12 +1344,14 @@ button {
   font-weight: 600;
   color: #b58a48;
 }
+
 .wedding-time {
-  font-family: "Sahitya", serif;
-  font-size: clamp(23px, 4vw, 25px);
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: clamp(20px, 4vw, 25px);
   font-weight: 700;
   color: #3b2927;
 }
+
 /* ========================================
    VENUE DETAILS
 ======================================== */
@@ -1171,9 +1366,11 @@ button {
       #b58a48,
       transparent);
 }
+
 .venue-details {
   margin-top: 38px;
 }
+
 .venue-heading {
   font-family: "Cinzel", serif;
   font-size: 18px;
@@ -1181,10 +1378,11 @@ button {
   letter-spacing: 1px;
   color: #b58a48;
 }
+
 .venue-name {
-  margin-top: 13px;
-  font-family: "Sahitya", serif;
-  font-size: clamp(23px, 5vw, 32px);
+  margin: 13px 0 7px;
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: clamp(20px, 5vw, 32px);
   font-weight: 700;
   gap: 7px;
   margin-left: -10px;
@@ -1192,18 +1390,21 @@ button {
   justify-content: center;
   display: flex;
 }
+
 .venue-address {
-  font-family: "Sahitya", serif;
+  font-family: "Noto Serif Devanagari", serif;
   font-size: clamp(17px, 3.8vw, 22px);
   line-height: 1.5;
   font-weight: bold;
   color: #3b2927;
 }
+
 .map-pin {
   width: 18px;
   height: 16px;
   margin-top: 7px;
 }
+
 .map-link {
   font-family: "Cinzel", serif;
   display: flex;
@@ -1226,23 +1427,26 @@ button {
   justify-content: center;
   flex-direction: row;
 }
+
 .map-link img {
   width: 16px;
   height: 16px;
   object-fit: contain;
 }
+
 /* ========================================
    CLOSING MESSAGE
 ======================================== */
 .save-date-closing {
   margin-top: 38px;
-  font-family: "Sahitya", serif;
+  font-family: "Noto Serif Devanagari", serif;
   font-size: clamp(18px, 4vw, 25px);
   font-weight: 700;
   font-style: italic;
   line-height: 1.5;
   color: #922c51;
 }
+
 /* ========================================
    MOBILE RESPONSIVE
 ======================================== */
@@ -1253,19 +1457,24 @@ button {
     padding: 35px 22px;
     background-position: center;
   }
+
   .save-date-heading {
     letter-spacing: 3px;
   }
+
   .save-date-divider {
     margin: 14px 0;
   }
+
   .venue-details {
     margin-top: 20px;
   }
+
   .save-date-closing {
     margin-top: 30px;
   }
 }
+
 /* ========================================
    WEDDING FESTIVITIES SECTION
 ======================================== */
@@ -1287,10 +1496,12 @@ button {
   scroll-snap-stop: always;
   color: #922c51;
 }
+
 .swipe {
   width: 45px;
   margin-top: -11px;
 }
+
 /* ========================================
    CONTENT
 ======================================== */
@@ -1304,6 +1515,7 @@ button {
   align-items: center;
   text-align: center;
 }
+
 /* ========================================
    HEADING
 ======================================== */
@@ -1315,24 +1527,28 @@ button {
   line-height: 1.2;
   color: #922c51;
 }
+
 /* ========================================
    SUBTITLES
 ======================================== */
 .festivities-subtitle,
 .festivities-bottom-subtitle {
-  font-family: "Sahitya", serif;
+  font-family: "Noto Serif Devanagari", serif;
   font-size: clamp(17px, 4vw, 24px);
   font-weight: 700;
   display: flex;
   letter-spacing: 1px;
   color: #922c51;
 }
+
 .festivities-subtitle {
   margin-top: 12px;
 }
+
 .festivities-bottom-subtitle {
   margin-top: 28px;
 }
+
 /* ========================================
    CAROUSEL CONTAINER
 ======================================== */
@@ -1348,9 +1564,11 @@ button {
   -webkit-user-select: none;
   cursor: grab;
 }
+
 .festivities-carousel.dragging {
   cursor: grabbing;
 }
+
 /* ========================================
    TRACK
 ======================================== */
@@ -1359,6 +1577,7 @@ button {
   width: 100%;
   height: 100%;
 }
+
 /* ========================================
    CAROUSEL CARDS
 ======================================== */
@@ -1383,6 +1602,7 @@ button {
   will-change: transform, opacity;
   filter: blur(2px);
 }
+
 /* ========================================
    CARD IMAGES
 ======================================== */
@@ -1396,6 +1616,7 @@ button {
   pointer-events: none;
   -webkit-user-drag: none;
 }
+
 /* ========================================
    CENTER CARD
 ======================================== */
@@ -1406,6 +1627,7 @@ button {
   pointer-events: auto;
   filter: blur(0);
 }
+
 /* ========================================
    LEFT CARD
 ======================================== */
@@ -1416,6 +1638,7 @@ button {
   z-index: 3;
   filter: blur(0);
 }
+
 /* ========================================
    RIGHT CARD
 ======================================== */
@@ -1426,6 +1649,7 @@ button {
   z-index: 3;
   filter: blur(0);
 }
+
 /* ========================================
    HIDDEN CARDS
 ======================================== */
@@ -1436,6 +1660,7 @@ button {
   z-index: 1;
   filter: blur(3px);
 }
+
 /* ========================================
    NAVIGATION DOTS
 ======================================== */
@@ -1446,6 +1671,7 @@ button {
   gap: 10px;
   margin-top: 18px;
 }
+
 /* ========================================
    DOT
 ======================================== */
@@ -1462,6 +1688,7 @@ button {
     background 0.45s ease,
     transform 0.45s ease;
 }
+
 /* ========================================
    ACTIVE DOT
 ======================================== */
@@ -1472,6 +1699,7 @@ button {
   background: #922c51;
   transform: scale(1);
 }
+
 /* ========================================
    MOBILE
 ======================================== */
@@ -1479,13 +1707,16 @@ button {
   .festivities-section {
     padding: 30px 5px;
   }
+
   .festivities-heading {
     font-size: 30px;
   }
+
   .festivities-subtitle,
   .festivities-bottom-subtitle {
     font-size: 19px;
   }
+
   .festivities-carousel {
     height: 52vh;
     height: 52dvh;
@@ -1493,35 +1724,43 @@ button {
     max-height: 460px;
     margin-top: 15px;
   }
+
   .festivity-card {
     width: 72vw;
     max-width: 310px;
     height: 95%;
   }
+
   .festivity-card.left {
     transform:
       translate(calc(-50% - 27%), -50%) scale(0.72);
   }
+
   .festivity-card.right {
     transform:
       translate(calc(-50% + 27%), -50%) scale(0.72);
   }
+
   .festivities-dots {
     gap: 8px;
     margin-top: 15px;
   }
+
   .festivity-dot {
     width: 7px;
     height: 7px;
   }
+
   .festivity-dot.active {
     width: 22px;
     height: 7px;
   }
+
   .festivities-bottom-subtitle {
     margin-top: 22px;
   }
 }
+
 /* ========================================
    TABLET
 ======================================== */
@@ -1529,34 +1768,41 @@ button {
   .festivities-section {
     padding: 35px 10px;
   }
+
   .festivities-carousel {
     height: 55vh;
     height: 55dvh;
     min-height: 340px;
     max-height: 500px;
   }
+
   .festivity-card {
     width: clamp(180px, 48vw, 330px);
     height: 90%;
   }
+
   .festivity-card.left {
     transform:
       translate(calc(-50% - 31%), -50%) scale(0.75);
   }
+
   .festivity-card.right {
     transform:
       translate(calc(-50% + 31%), -50%) scale(0.75);
   }
 }
+
 /* ========================================
    REDUCED MOTION
 ======================================== */
 @media (prefers-reduced-motion: reduce) {
+
   .festivity-card,
   .festivity-dot {
     transition-duration: 0.01ms !important;
   }
 }
+
 /* ========================================
    LOCATION / HOW TO REACH SECTION
 ======================================== */
@@ -1579,6 +1825,7 @@ button {
   padding: 30px 20px;
   color: #922c51;
 }
+
 /* ========================================
    LOCATION CONTENT
 ======================================== */
@@ -1592,6 +1839,7 @@ button {
   margin-top: -130px;
   text-align: center;
 }
+
 /* ========================================
    SMALL LOCATION TEXT
 ======================================== */
@@ -1605,6 +1853,7 @@ button {
   color: #b58a48;
   align-items: center;
 }
+
 /* ========================================
    MAIN HEADING
 ======================================== */
@@ -1615,6 +1864,7 @@ button {
   line-height: 1.1;
   color: #922c51;
 }
+
 /* ========================================
    MAP IMAGE
 ======================================== */
@@ -1629,6 +1879,7 @@ button {
     0 12px 30px rgba(80, 40, 45, 0.16),
     0 3px 10px rgba(80, 40, 45, 0.08);
 }
+
 /* MAP LINK */
 .map-image-link {
   display: block;
@@ -1636,6 +1887,7 @@ button {
   overflow: hidden;
   border-radius: 10px;
 }
+
 /* MAP IMAGE */
 .location-map-image {
   display: block;
@@ -1645,12 +1897,14 @@ button {
   border-radius: 10px;
   transition: transform 0.6s ease;
 }
+
 /* MAP HOVER */
 @media (hover: hover) {
   .location-map-image:hover {
     transform: scale(1.03);
   }
 }
+
 /* ========================================
    VENUE DETAILS
 ======================================== */
@@ -1658,23 +1912,26 @@ button {
   margin-top: 24px;
   text-align: center;
 }
+
 /* VENUE NAME */
 .location-venue-name {
-  font-family: "Sahitya", serif;
+  font-family: "Noto Serif Devanagari", serif;
   font-size: clamp(25px, 6vw, 37px);
   font-weight: 700;
   line-height: 1.2;
   color: #922c51;
 }
+
 /* ADDRESS */
 .location-address {
   margin: 10px;
-  font-family: "Sahitya", serif;
+  font-family: "Noto Serif Devanagari", serif;
   font-size: clamp(16px, 4vw, 22px);
   line-height: 1.6;
   font-weight: bold;
   color: #3b2927;
 }
+
 /* ========================================
    LOCATION BUTTONS
 ======================================== */
@@ -1686,6 +1943,7 @@ button {
   width: 85%;
   margin-top: 26px;
 }
+
 /* COMMON BUTTON STYLE */
 .location-button {
   min-height: 55px;
@@ -1707,6 +1965,7 @@ button {
     color 0.4s ease,
     transform 0.4s ease;
 }
+
 /* ========================================
    GET DIRECTIONS BUTTON
 ======================================== */
@@ -1715,6 +1974,7 @@ button {
   color: #f8f5ef;
   border: 1px solid #922c51;
 }
+
 /* ARROW IMAGE */
 .directions-icon {
   width: 17px;
@@ -1722,6 +1982,7 @@ button {
   object-fit: contain;
   flex-shrink: 0;
 }
+
 /* ========================================
    COPY ADDRESS BUTTON
 ======================================== */
@@ -1730,6 +1991,7 @@ button {
   color: #922c51;
   border: 1px solid rgba(118, 43, 50, 0.65);
 }
+
 /* ========================================
    HOVER EFFECTS
 ======================================== */
@@ -1738,11 +2000,13 @@ button {
     background: #922c51;
     transform: translateY(-2px);
   }
+
   .copy-button:hover {
     background: rgba(146, 44, 81, 0.08);
     transform: translateY(-2px);
   }
 }
+
 /* ========================================
    MOBILE RESPONSIVE
 ======================================== */
@@ -1754,20 +2018,24 @@ button {
     padding: 25px 22px;
     background-position: top;
   }
+
   /* CONTENT */
   .location-content {
     width: 100%;
   }
+
   /* LABEL */
   .location-label {
     font-size: 15px;
     letter-spacing: 1px;
   }
+
   /* HEADING */
   .location-heading {
     margin-top: 10px;
     font-size: 35px;
   }
+
   /* MAP */
   .location-map {
     width: 75%;
@@ -1777,17 +2045,21 @@ button {
       0 10px 25px rgba(80, 40, 45, 0.15),
       0 2px 8px rgba(80, 40, 45, 0.08);
   }
+
   .map-image-link,
   .location-map-image {
     border-radius: 10px;
   }
+
   /* VENUE */
   .location-details {
     margin-top: 22px;
   }
+
   .location-venue-name {
     font-size: 25px;
   }
+
   .save-date-section,
   .festivities-section,
   .location-section,
@@ -1795,6 +2067,7 @@ button {
     position: relative;
     overflow: hidden;
   }
+
   .save-date-section>.last,
   .festivities-section>.last,
   .location-section>.last,
@@ -1811,22 +2084,26 @@ button {
     z-index: 1;
     opacity: 1;
   }
+
   .save-date-content,
   .festivities-content,
   .location-content {
     position: relative;
     z-index: 2;
   }
+
   /* ADDRESS */
   .location-address {
     font-size: 16px;
     line-height: 1.5;
   }
+
   /* BUTTONS */
   .location-buttons {
     gap: 9px;
     margin-top: 0px;
   }
+
   .location-button {
     flex: 1;
     min-height: 50px;
@@ -1836,12 +2113,14 @@ button {
     letter-spacing: 1.4px;
     gap: 6px;
   }
+
   /* ARROW */
   .directions-icon {
     width: 15px;
     height: 15px;
   }
 }
+
 /* ========================================
    TABLET
 ======================================== */
@@ -1849,13 +2128,16 @@ button {
   .location-section {
     padding: 30px 35px;
   }
+
   .location-map {
     max-width: 400px;
   }
+
   .location-buttons {
     max-width: 450px;
   }
 }
+
 /* ========================================
    DESKTOP
 ======================================== */
@@ -1863,19 +2145,23 @@ button {
   .location-content {
     max-width: 650px;
   }
+
   .location-map {
     max-width: 450px;
   }
 }
+
 /* ========================================
    REDUCED MOTION
 ======================================== */
 @media (prefers-reduced-motion: reduce) {
+
   .location-map-image,
   .location-button {
     transition-duration: 0.01ms !important;
   }
 }
+
 /* ========================================
    FINAL FAMILY REGARDS SECTION
 ======================================== */
@@ -1898,6 +2184,7 @@ button {
   padding: 35px 5%;
   color: #922c51;
 }
+
 /* ========================================
    TOP LEFT GARLAND
 ======================================== */
@@ -1912,6 +2199,7 @@ button {
   z-index: 2;
   pointer-events: none;
 }
+
 /* ========================================
    MAIN CONTENT - LEFT SIDE
 ======================================== */
@@ -1925,6 +2213,7 @@ button {
   text-align: left;
   z-index: 3;
 }
+
 /* ========================================
    SMALL INTRO
 ======================================== */
@@ -1935,6 +2224,7 @@ button {
   letter-spacing: 4px;
   color: #922c51;
 }
+
 /* ========================================
    MAIN HEADING
 ======================================== */
@@ -1946,6 +2236,7 @@ button {
   line-height: 1.3;
   color: #922c51;
 }
+
 /* ========================================
    WELCOME MESSAGE
 ======================================== */
@@ -1953,12 +2244,13 @@ button {
   width: 100%;
   max-width: 500px;
   margin-top: 16px;
-  font-family: "Sahitya", serif;
+  font-family: "Noto Serif Devanagari", serif;
   font-size: clamp(17px, 2.5vw, 23px);
   font-weight: 700;
   line-height: 1.6;
   color: #3b2927;
 }
+
 /* ========================================
    CONTACT HEADING
 ======================================== */
@@ -1970,6 +2262,7 @@ button {
   width: 100%;
   margin-top: 28px;
 }
+
 .regards-contact-heading p {
   font-family: "Cinzel", serif;
   font-size: 15px;
@@ -1978,6 +2271,7 @@ button {
   color: #b58a48;
   white-space: nowrap;
 }
+
 /* DECORATIVE LINES */
 .regards-divider {
   width: 35px;
@@ -1986,11 +2280,13 @@ button {
       transparent,
       #b58a48);
 }
+
 .regards-divider:last-child {
   background: linear-gradient(to left,
       transparent,
       #b58a48);
 }
+
 /* ========================================
    CONTACT GRID
 ======================================== */
@@ -2003,6 +2299,7 @@ button {
   row-gap: 18px;
   margin-top: 25px;
 }
+
 /* ========================================
    CONTACT ITEM
 ======================================== */
@@ -2013,44 +2310,50 @@ button {
   justify-content: center;
   text-align: left;
 }
+
 /* NAME */
 .contact-name {
-  font-family: "Sahitya", serif;
+  font-family: "Noto Serif Devanagari", serif;
   font-size: 18px;
   font-weight: 700;
   color: #922c51;
 }
+
 /* PHONE NUMBER */
 .contact-number {
   display: inline-block;
   margin-top: 5px;
-  font-family: "Sahitya", serif;
+  font-family: "Noto Serif Devanagari", serif;
   font-size: 19px;
   font-weight: 700;
   color: #3b2927;
   text-decoration: none;
   transition: color 0.3s ease;
 }
+
 @media (hover: hover) {
   .contact-number:hover {
     color: #922c51;
   }
 }
+
 /* ========================================
    CLOSING MESSAGE
 ======================================== */
 .regards-closing {
   width: 100%;
 }
+
 /* FINAL THANK YOU */
 .regards-thankyou {
-  font-family: "Sahitya", serif;
+  font-family: "Noto Serif Devanagari", serif;
   font-size: clamp(17px, 2.5vw, 23px);
   font-weight: 700;
   font-style: italic;
   line-height: 1.5;
   color: #922c51;
 }
+
 .regards-thankyou::before {
   content: "";
   display: block;
@@ -2059,6 +2362,7 @@ button {
   margin: 27px 0;
   background: linear-gradient(to right, transparent, #b58a48, transparent);
 }
+
 /* FAMILY SIGN-OFF */
 .regards-family {
   font-family: "YatraOne", serif;
@@ -2067,6 +2371,7 @@ button {
   line-height: 1.4;
   color: #b88f51;
 }
+
 /* ========================================
    TABLET
 ======================================== */
@@ -2074,22 +2379,28 @@ button {
   .regards-section {
     padding: 30px 4%;
   }
+
   .regards-content {
     width: 65%;
   }
+
   .regards-garland {
     width: 140px;
   }
+
   .regards-contacts {
     column-gap: 15px;
   }
+
   .contact-name {
     font-size: 18px;
   }
+
   .contact-number {
     font-size: 17px;
   }
 }
+
 /* ========================================
    MOBILE
 ======================================== */
@@ -2101,57 +2412,68 @@ button {
     padding: 25px 22px;
     background-position: top;
   }
+
   /* GARLAND */
   .regards-garland {
     width: 115px;
     top: 0;
     left: 0;
   }
+
   /* CONTENT */
   .regards-content {
     width: 68%;
     align-items: flex-start;
     text-align: left;
   }
+
   /* LABEL */
   .regards-label {
     font-size: 9px;
     letter-spacing: 2px;
   }
+
   /* HEADING */
   .regards-heading {
     margin-top: 12px;
     font-size: 28px;
     line-height: 1.35;
   }
+
   /* MESSAGE */
   .regards-message {
     margin-top: 12px;
     font-size: 17px;
     line-height: 1.5;
   }
+
   /* CONTACT TITLE */
   .regards-contact-heading {
     gap: 8px;
     margin-top: 20px;
   }
+
   .regards-contact-heading p {
     font-size: 15px;
     letter-spacing: 1.5px;
   }
+
   .regards-divider {
     width: 20px;
   }
+
   /* CONTACT GRID */
   .regards-contacts {
     column-gap: 10px;
     row-gap: 14px;
     margin-top: 17px;
   }
+
   /* CONTACT */
   .contact-name {
     font-size: 18px;
   }
+
   .contact-number {
     font-size: 17px;
     margin-top: 3px;
@@ -2161,20 +2483,24 @@ button {
     gap: 8px;
     text-decoration: none;
   }
+
   .contact-icon {
     width: 15px;
     height: 15px;
     object-fit: contain;
   }
+
   .regards-thankyou {
     font-size: 17px;
     line-height: 1.5;
   }
+
   .regards-family {
-    margin-top: 4px;
+    margin-top: 15px;
     font-size: 25px;
   }
 }
+
 /* ========================================
    REDUCED MOTION
 ======================================== */
@@ -2183,21 +2509,26 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
 /* Final mobile fit corrections take precedence over legacy small-phone rules. */
 @media (max-width: 767px) {
   .intro-section {
     min-height: 0;
   }
+
   .save-date-content {
     padding-top: 30%;
   }
+
   .location-content {
     margin-top: -130px;
   }
+
   #regards .regards-content {
     width: 100%;
   }
 }
+
 /* Mobile navigation uses fixed sections translated by the JavaScript controller. */
 @media (max-width: 767px),
 (hover: none) and (pointer: coarse) {
@@ -2207,6 +2538,7 @@ button {
     scroll-snap-type: none !important;
     overscroll-behavior: none;
   }
+
   body.mobile-section-navigation {
     position: fixed;
     inset: 0;
@@ -2218,6 +2550,7 @@ button {
     touch-action: none;
     overscroll-behavior: none;
   }
+
   body.mobile-section-navigation .mobile-controlled-section {
     position: fixed;
     top: 0;
@@ -2235,27 +2568,33 @@ button {
     will-change: transform;
     pointer-events: none;
   }
+
   body.mobile-section-navigation .mobile-section-active,
   body.mobile-section-navigation .mobile-section-entering {
     pointer-events: auto;
   }
 }
+
 /* ========================================
    LAST SECTION – BACK TO TOP ARROW
 ======================================== */
 .section-next.is-last img {
- display: block;
+  display: block;
   animation: arrowFloat 2.5s ease-in-out infinite;
 }
 
 @keyframes arrowFloatUp {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: rotate(180deg) translateY(0);
   }
+
   50% {
     transform: rotate(180deg) translateY(-10px);
   }
 }
+
 /* ========================================
    GUEST WISHES SECTION
 ======================================== */
@@ -2269,24 +2608,34 @@ button {
   box-sizing: border-box;
   text-align: center;
 }
+
 .guest-message-content {
   width: 100%;
   max-width: 430px;
 }
+
 .guest-message-section h2 {
+  font-family: "YatraOne", serif;
   color: #922c51;
   margin-bottom: 12px;
+  letter-spacing: 1px;
+  font-size: 30px;
+  font-weight: 500 !important;
 }
+
 .guest-message-section p {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
+  font-weight: 500;
 }
+
 #guestMessageForm {
   display: flex;
   flex-direction: column;
   gap: 15px;
   margin-top: 25px;
 }
+
 #guestMessageForm input:not(.website-field),
 #guestMessageForm textarea {
   width: 100%;
@@ -2300,13 +2649,16 @@ button {
   font-size: 14px;
   outline: none;
 }
+
 #guestMessageForm input:focus,
 #guestMessageForm textarea:focus {
   border-color: #922c51;
 }
+
 #guestMessageForm textarea {
   resize: vertical;
 }
+
 #sendMessageBtn {
   padding: 13px 25px;
   border: 1px solid #922c51;
@@ -2317,13 +2669,16 @@ button {
   cursor: pointer;
   letter-spacing: 1px;
 }
+
 #sendMessageBtn:disabled {
   opacity: 0.6;
 }
+
 #formStatus {
   min-height: 20px;
   color: #922c51;
 }
+
 .website-field {
   position: absolute;
   left: -9999px;

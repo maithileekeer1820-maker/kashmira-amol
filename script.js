@@ -1,10 +1,7 @@
-
 document.addEventListener("DOMContentLoaded", () => {
-
   /* ========================================
      LOAD DOORS AND MAIN IMAGE FIRST
   ======================================== */
-
   const images = [
     "assets/left.png",
     "assets/right.png",
@@ -14,11 +11,9 @@ document.addEventListener("DOMContentLoaded", () => {
   Promise.all(
     images.map(src => new Promise(resolve => {
       const img = new Image();
-
       img.onload = resolve;
       img.onerror = resolve;
       img.src = src;
-
       if (img.complete) resolve();
     }))
   ).then(() => {
@@ -26,6 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* KEEP ALL YOUR EXISTING JAVASCRIPT BELOW */
+
   /* ========================================
      ELEMENTS
   ======================================== */
@@ -73,6 +69,36 @@ document.addEventListener("DOMContentLoaded", () => {
   let wheelLocked = false;
   let touchLocked = false;
   let targetSection = null;
+
+  /* ========================================
+     AUTOMATIC SECTION NAVIGATION
+     5 SECONDS PER SECTION
+  ======================================== */
+  const AUTO_SCROLL_DELAY = 5000;
+  let autoScrollTimer = null;
+
+  function stopAutoScroll() {
+    clearTimeout(autoScrollTimer);
+    autoScrollTimer = null;
+  }
+
+  function scheduleAutoScroll() {
+    stopAutoScroll();
+
+    if (!scrollingUnlocked || returningToTop) return;
+    if (currentSection >= sections.length - 1) return;
+
+    autoScrollTimer = setTimeout(() => {
+      if (!scrollingUnlocked || returningToTop) return;
+
+      if (isScrolling) {
+        scheduleAutoScroll();
+        return;
+      }
+
+      goToSection(currentSection + 1);
+    }, AUTO_SCROLL_DELAY);
+  }
 
   /* ========================================
      NEXT SECTION / BACK TO TOP BUTTON
@@ -156,6 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
     clearTimeout(scrollEndTimer);
     isScrolling = false;
     currentSection = getCurrentSection();
+
     updateSectionNavigation();
     targetSection = null;
 
@@ -163,6 +190,8 @@ document.addEventListener("DOMContentLoaded", () => {
       wheelLocked = false;
       touchLocked = false;
     }, SCROLL_UNLOCK_DELAY);
+
+    scheduleAutoScroll();
   }
 
   /* ========================================
@@ -178,6 +207,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (isScrolling) return false;
+
+    stopAutoScroll();
 
     isScrolling = true;
     currentSection = index;
@@ -204,6 +235,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function returnToTopAndReload() {
     if (returningToTop) return;
+
+    stopAutoScroll();
 
     returningToTop = true;
 
@@ -316,7 +349,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let wheelIdleTimer = null;
 
   window.addEventListener("wheel", (event) => {
-    if (window.matchMedia("(max-width: 767px)").matches) return;
+    // REMOVED: if (mobileViewport.matches) return;
+
     if (!scrollingUnlocked) return;
     if (event.ctrlKey || event.metaKey) return;
 
@@ -389,17 +423,22 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         section.classList.remove("mobile-section-entering");
+
         section.style.zIndex = index === currentSection ? "2" : "1";
       });
 
       updateSectionNavigation();
       touchLocked = false;
+
+      scheduleAutoScroll();
     };
 
     const navigateTo = (destination) => {
       if (!scrollingUnlocked || transitioning) return false;
       if (destination < 0 || destination >= sections.length) return false;
       if (Math.abs(destination - currentSection) !== 1) return false;
+
+      stopAutoScroll();
 
       const previous = currentSection;
       const incoming = sections[destination];
@@ -484,6 +523,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const reset = () => {
       activeTransitionCleanup?.();
+
       transitioning = false;
       touchStart = null;
       gestureAxis = null;
@@ -692,8 +732,10 @@ document.addEventListener("DOMContentLoaded", () => {
   function resetInvitation() {
     clearTimeout(scrollEndTimer);
     clearTimeout(wheelIdleTimer);
+    stopAutoScroll();
 
     window.scrollTo(0, 0);
+
     mobileController?.reset();
 
     document.documentElement.classList.remove(
@@ -819,6 +861,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ======================================== */
   function unlockScrolling() {
     currentSection = 0;
+
     setupMobileSectionController();
 
     // Ensure the intro is marked active on desktop and mobile.
@@ -844,6 +887,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     updateSectionNavigation();
+
+    scheduleAutoScroll();
   }
 
   /* ========================================
@@ -1257,6 +1302,7 @@ document.addEventListener("DOMContentLoaded", () => {
           textArea.style.opacity = "0";
 
           document.body.appendChild(textArea);
+
           textArea.select();
           document.execCommand("copy");
           textArea.remove();
@@ -1279,8 +1325,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     element.addEventListener("click", () => {
       const title = "Wedding Of Kashmira & Amol";
-      const location = "Maratha Bhavan, Opposite to Tarangan, Malnaka, Ratnagiri";
-      const description = "Join us to celebrate the wedding of Kashmira and Amol.";
+
+      const location =
+        "Maratha Bhavan, Opposite to Tarangan, Malnaka, Ratnagiri";
+
+      const description =
+        "Join us to celebrate the wedding of Kashmira and Amol.";
 
       const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -1353,7 +1403,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const guestForm = document.getElementById("guestMessageForm");
 
   if (guestForm) {
-    const scriptURL = "https://script.google.com/macros/s/AKfycbxxOZ1lqo84jqmiqF-UGqqDw6wupxxedHeyCTV4kIOW6LBHejFKbwUgxvruu3H9NVGx/exec";
+    const scriptURL =
+      "https://script.google.com/macros/s/AKfycbxxOZ1lqo84jqmiqF-UGqqDw6wupxxedHeyCTV4kIOW6LBHejFKbwUgxvruu3H9NVGx/exec";
 
     const sendButton = document.getElementById("sendMessageBtn");
     const formStatus = document.getElementById("formStatus");
